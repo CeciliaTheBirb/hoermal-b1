@@ -5,7 +5,7 @@ import timings from './timings.json'
 export type Meaning={de:string,en:string,zh:string}
 export type Line=Meaning & {t:number,original?:string,cues?:[number,number][],gloss?:string[], end?:number}
 export type Phrase=Meaning & {at:number,mark:string,note:string}
-export type Episode={id:string,title:string,zh:string,level:string,from:string,lines:Line[],phrases:Phrase[],duration:number,url?:string,media?:string,narration?:string,aligned?:boolean,approx?:boolean,stream?:string,offset?:number,youtube?:string,video?:boolean,raw?:string,corrected?:boolean,guide?:boolean}
+export type Episode={id:string,title:string,zh:string,level:string,from:string,lines:Line[],phrases:Phrase[],duration:number,url?:string,media?:string,narration?:string,aligned?:boolean,approx?:boolean,stream?:string,offset?:number,youtube?:string,video?:boolean,raw?:string,corrected?:boolean,autoCaptions?:number}
 export const tokenize=(s:string)=>s.split(/([\p{L}\p{M}\d]+(?:['’\-][\p{L}\p{M}\d]+)*)/gu)
 export const words=(s:string)=>tokenize(s).filter((_,i)=>i%2===1)
 export const asMeaning=(s:string):Meaning=>{const [de,en,zh]=s.split('|');return {de,en,zh}}

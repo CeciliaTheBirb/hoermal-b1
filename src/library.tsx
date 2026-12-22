@@ -23,7 +23,7 @@ export function Library({eps,ep,mine,choose,remove,close,upload,notify}:{eps:Epi
  {!busy&&!feed.length&&<p>订阅源暂时不可用，可以去官网收听。</p>}
  {feed.map((f,i)=><div key={i} className="feedrow"><a href={f.url} target="_blank" rel="noreferrer">{f.title} <ExternalLink size={15}/></a><audio controls preload="none" src={f.audio} onPlay={e=>{document.querySelectorAll('audio').forEach(a=>{if(a!==e.currentTarget)a.pause()});e.currentTarget.playbackRate=rate}} onError={()=>notify('这期音频暂时无法播放，请点标题去官网收听')}/></div>)}
  <a target="_blank" rel="noreferrer" href="https://www.easygerman.org/podcast" className="textbtn">Easy German 官网 <ExternalLink size={15}/></a></>:<>
- {(list==='我的导入'?mine:eps.filter(e=>(e.id==='munich'||!mine.includes(e))&&!['berlin','food'].includes(e.id)).sort((a,b)=>(b.level==="B1"?2:Number(!!b.youtube||b.id==="coffee"))-(a.level==="B1"?2:Number(!!a.youtube||a.id==="coffee")))).map((item,i)=><div className="pick" key={item.id}>
+ {(list==='我的导入'?mine:eps.filter(e=>!mine.includes(e)&&!['berlin','food'].includes(e.id)).sort((a,b)=>(b.level==="B1"?2:Number(!!b.youtube||b.id==="coffee"))-(a.level==="B1"?2:Number(!!a.youtube||a.id==="coffee")))).map((item,i)=><div className="pick" key={item.id}>
  {!item.video&&!item.youtube&&!item.media&&<button className="quickPlay" aria-label={'播放 '+item.title} onClick={()=>{prime();choose(item.id,true)}}><AudioLines size={22}/>播放</button>}<button className="pickinfo" onClick={()=>choose(item.id)}><div><strong>{item.title}</strong><small>{item.zh} · {item.level} · {stamp(item.duration)}</small>{item.url&&<small>{item.from}</small>}</div></button>
  {ep.id===item.id&&<Check className="blue" size={19}/>}
  {mine.includes(item)&&<><button aria-label="编辑" className="icon" onClick={()=>upload(item)}><Pencil size={17}/></button><button aria-label="删除" className="icon" onClick={()=>ask(item.id)}><Trash2 size={18}/></button></>}
@@ -59,7 +59,7 @@ export function Import({ai,net,editing,close,add,notify}:{ai:boolean,net:boolean
  const [link,linkSet]=useState(editing?.youtube?'https://youtu.be/'+editing.youtube:new URLSearchParams(location.search).get('video')||'')
  const [yt,chooseYT]=useState(!!link)
  const youtube=yt?youtubeId(link):''
- const [file,setFile]=useState<File>(),[title,setTitle]=useState(editing?.title||''),[raw,txt]=useState(editing?.guide?'':editing?.lines.map(l=>[stamp(l.t)+' '+l.de,l.en,l.zh].join(' | ')).join('\n')||'')
+ const [file,setFile]=useState<File>(),[title,setTitle]=useState(editing?.title||''),[raw,txt]=useState(editing?.autoCaptions?'':editing?.lines.map(l=>[stamp(l.t)+' '+l.de,l.en,l.zh].join(' | ')).join('\n')||'')
  const [verify,check]=useState(false),[proof,setProof]=useState(false)
  const [cloud,allow]=useState(net||ai),[busy,set]=useState(''),[error,err]=useState(''),cancel=useRef<AbortController|null>(null)
  function exit(){cancel.current?.abort();close()}
@@ -67,7 +67,7 @@ export function Import({ai,net,editing,close,add,notify}:{ai:boolean,net:boolean
   err('');set('读取素材…')
   const ctl=new AbortController();cancel.current=ctl
   try{
-   const id=editing?.id||'local-'+Date.now(),media=!yt&&!!(file||editing?.media)
+   const id=editing?.autoCaptions?'local-'+Date.now():editing?.id||'local-'+Date.now(),media=!yt&&!!(file||editing?.media)
    const length=yt&&!verify?0:file?await readDuration(file):editing?.media?editing.duration:0
    let {lines,approx}=parseText(raw,length)
    if(!lines.length&&file&&!yt){lines=await transcribe(file,set,ctl.signal);approx=false}
@@ -88,7 +88,8 @@ export function Import({ai,net,editing,close,add,notify}:{ai:boolean,net:boolean
    add(ep);notify(errors?'已保存原文，部分译文未完成，可编辑后重试':'已添加 '+lines.length+' 句文稿')
   }catch(e:any){err(e.message||'导入未完成，请稍后重试')}finally{set('')}
  }
- return <Modal title={editing?'编辑素材':'导入素材'} close={exit}>
+ return <Modal title={editing?.autoCaptions?'导入自己的字幕':editing?'编辑素材':'导入素材'} close={exit}>
+ {editing?.autoCaptions&&<p className="muted">新字幕会单独保存在「我的导入」里。练习播客里的原字幕会保留。</p>}
  <div className="segments"><button aria-pressed={!yt} onClick={()=>{chooseYT(false);check(false);setFile(undefined)}}>音视频与文稿</button><button aria-pressed={yt} onClick={()=>{chooseYT(true);check(false);setFile(undefined)}}>YouTube 链接</button></div>
  {yt&&<CaptionPicker value={link} onChange={linkSet} onText={txt}/>}
  <label className="field">标题<input placeholder="例如 Easy German · 在柏林交朋友" value={title} onChange={e=>setTitle(e.target.value)}/></label>

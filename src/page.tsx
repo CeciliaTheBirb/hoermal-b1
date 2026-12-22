@@ -62,10 +62,17 @@ export default function Home(){
  const speak=(s:string)=>{p.pause();say(s,speed,notify)}
  useEffect(()=>{
   if(new URLSearchParams(location.search).has('video'))show('import')
-  setMine(read('mine',[]));setCards(read('cards',[]));setId(read('episode','umweg'));const newMode=read<string>('mode','三语');modeSet(newMode==='德英'||newMode==='德语'?newMode:'三语');setSpeed(read('speed',1));allow(read('online',false));setAuto(read('auto',true))
+  // Earlier imports could shadow the built-in video. Keep them as personal copies.
+  const imports=read<Episode[]>('mine',[])
+  const personal=imports.find(e=>e.id==='munich')
+  if(personal)personal.id='local-munich'
+  setMine(imports)
+  const savedCards=read<Card[]>('cards',[])
+  if(personal)for(const card of savedCards)if(card.ep==='munich'&&personal.lines[card.at]?.de===card.context)card.ep=personal.id
+  setCards(savedCards);setId(read('episode','umweg'));const newMode=read<string>('mode','三语');modeSet(newMode==='德英'||newMode==='德语'?newMode:'三语');setSpeed(read('speed',1));allow(read('online',false));setAuto(read('auto',true))
   const tick=()=>{day(dateKey());time(Date.now())};tick();const timer=setInterval(tick,30000)
   ready(true);window.speechSynthesis?.getVoices()
-  function section(){const name=location.hash.slice(1);if(name==='b1'){setId('umweg');write('episode','umweg');setTab(0);return}if(name==='coffee'){setTab(0);setId('coffee');return}if(name==='talk'||name==='review'||name==='listen'){p.pause();setTab(name==='talk'?1:name==='review'?2:0)}}
+  function section(){const name=location.hash.slice(1);if(name==='b1'){setId('umweg');write('episode','umweg');setTab(0);return}if(name==='coffee'||name==='munich'){setTab(0);setId(name);write('episode',name);return}if(name==='talk'||name==='review'||name==='listen'){p.pause();setTab(name==='talk'?1:name==='review'?2:0)}}
   section();window.addEventListener('hashchange',section)
   enable(false)
   fetch('./lessons.json').then(r=>r.json()).then(j=>{if(Array.isArray(j)){const w=j.filter(e=>!lessons.some(l=>l.id===e.id));for(const ep of w)if(ep.youtube)write('yt-captions-'+ep.youtube,ep.lines.map((l:Line)=>[stamp(l.t)+' '+l.de,l.en,l.zh].join(' | ')).join('\n'));setWeekly(w.map(narrate));write('weekly',w)}}).catch(()=>setWeekly(read<Episode[]>('weekly',[]).map(narrate)))
@@ -164,11 +171,11 @@ export default function Home(){
  {(ep.youtube||ep.video)&&<section className="screen paper"><div className="picture" key={ep.id}>{ep.youtube?<div id="yt-target"/>:<video controls playsInline ref={p.screen} onRateChange={e=>{const v=e.currentTarget;if(v.readyState&&v.playbackRate!==speed&&v.playbackRate>0){setSpeed(v.playbackRate);write("speed",v.playbackRate)}}} onSeeked={e=>p.sync(e.currentTarget.currentTime,!e.currentTarget.paused)} onTimeUpdate={e=>p.sync(e.currentTarget.currentTime,!e.currentTarget.paused)} onPlay={e=>p.sync(e.currentTarget.currentTime,true)} onPause={e=>p.sync(e.currentTarget.currentTime,false)} onLoadedMetadata={e=>{e.currentTarget.playbackRate=speed}}/>}</div><CueRail ep={ep} p={p} mode={mode} edit={()=>{setEdit(ep);open('import')}}/></section>}
  <div className="split">
  <section className={"paper transcript "+(film?"filmStudy":"")}>
- <div className="panelHead"><h2><BookOpenText className="txtIcon" size={22}/>{ep.guide?'分段听力练习':'对照文稿'}</h2>
+ <div className="panelHead"><h2><BookOpenText className="txtIcon" size={22}/>{ep.autoCaptions?'字幕原稿':'对照文稿'}</h2>
  <div className="modes">{(['德语','德英','三语'] as Mode[]).map(m=><button key={m} aria-pressed={m===mode} onClick={()=>{modeSet(m);write('mode',m)}}>{m}</button>)}</div>
  <FollowToggle {...study} area="学习区"/></div>
  {(ep.youtube||ep.media||ep.stream)&&<div className="syncbar"><span>字幕校时</span><button onClick={()=>p.adjust(p.offset-.5)}>提前 0.5 秒</button><button title="重置" onClick={()=>p.adjust(0)}>{p.offset>0?'+':''}{p.offset} s</button><button onClick={()=>p.adjust(p.offset+.5)}>延后 0.5 秒</button></div>}
- {ep.guide&&<div className="sourceNotice">下方是按主题编写的听力问题，时间为大致分段。逐句字幕请在视频中开启 CC，也可导入自己的文稿。</div>}
+ {ep.autoCaptions&&<div className="sourceNotice">原视频的 {ep.autoCaptions} 条德语自动字幕按时间跟随，同一秒的字幕合并显示。英中译文按语意分组，个别听写可能有误。</div>}
  {(ep.media||ep.youtube)&&ep.approx&&<div className="sourceNotice">文稿按字数估算时间，导入带时间戳的字幕可更准确地同步。</div>}
  {ep.stream&&<div className="sourceNotice excerpt"><span><a target="_blank" href={ep.url} rel="noreferrer">{ep.from}</a> · {stamp(ep.offset||0)} 起</span><button className="textbtn" onClick={p.toggleOriginal}>{p.original?'原声 · 切换到慢读':'慢读 · 切换到原声'}</button></div>}
  {ep.url&&!ep.stream&&!ep.youtube&&<div className="sourceNotice">{ep.from} · 以下为独立练习对话，<a href={ep.url} target="_blank" rel="noreferrer">收听原节目</a></div>}
@@ -200,7 +207,7 @@ export default function Home(){
  {pop.info.en||pop.info.zh?<><p>{pop.info.en}</p><p>{pop.info.zh}</p></>:<><div className="muted">可查询译文，或收藏后在复习本中编辑。</div>
  <button className="textbtn" onClick={()=>lookup(pop)}>{ai?'在线查询':'通过 MyMemory 查询此项'}</button></>}
  {pop.phrase&&<div className="popNote">{pop.kind==='单词'&&<button className="phraseName" onClick={()=>setPop({...pop,kind:'表达',info:pop.phrase!})}>{pop.phrase.de} · {pop.phrase.zh}</button>}<p>{pop.phrase.note}</p></div>}
- <div className="actions"><button className="secondary" onClick={()=>{p.seek(pop.at,true,pop.time);setPop(null);hi('');study.set(true)}}><Play size={15}/>{ep.guide?'听本段':'听原句'}</button>
+ <div className="actions"><button className="secondary" onClick={()=>{p.seek(pop.at,true,pop.time);setPop(null);hi('');study.set(true)}}><Play size={15}/>听原句</button>
  <button className="primary" onClick={()=>{save(pop.info,pop.kind,pop.at,undefined,pop.phrase?.note);setPop(null);hi('')}}>{saved(pop.info.de)?<Check size={16}/>:<Plus size={16}/>}{saved(pop.info.de)?'已加入复习本':'加入复习本'}</button></div>
  </div></>}
  {modal==='settings'&&<Modal title="学习设置" small close={()=>show('')}><div className="setting"><span>德语语速</span><Speed speed={speed} change={change}/></div>

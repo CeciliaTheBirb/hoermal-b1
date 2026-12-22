@@ -55,12 +55,12 @@ export function CueRail({ep,p,mode,edit}:{ep:Episode,p:Player,mode:string,edit:(
  const translated=useMemo(()=>mode!=='德语'&&ep.lines.some(l=>l.en||(mode==='三语'&&l.zh)),[ep,mode])
  const jump=(i:number,t:number)=>{box.set(true);p.seek(i,true,t)}
  return <><div className="rail">
- <div className="railTop"><b>{ep.guide?'分段问题':'同步字幕'}</b><span>{stamp(p.t)}</span><FollowToggle {...box} area="视频字幕"/></div>
- <div className="cueScroll" ref={box.ref} {...box.handlers} tabIndex={0} role="region" aria-label={ep.guide?'分段问题':'滚动字幕'}>
+ <div className="railTop"><b>同步字幕</b><span>{stamp(p.t)}</span><FollowToggle {...box} area="视频字幕"/></div>
+ <div className="cueScroll" ref={box.ref} {...box.handlers} tabIndex={0} role="region" aria-label="滚动字幕">
  {cues.map(({t,text,i},k)=><button key={k} aria-current={i===p.i&&at===t?'true':undefined} className={'cueRow '+(i===p.i&&at===t?'activeCue':'')} onClick={()=>jump(i,t)}><span>{stamp(t)}</span><b lang="de">{text}</b></button>)}
  </div>
- <div className="railFoot"><button className="textbtn" onClick={()=>jump(p.i,at)}><RotateCcw size={15}/>{ep.guide?'重听本段':'重听本句'}</button>
- <button className="textbtn" onClick={edit}>{ep.guide?'导入字幕':'编辑字幕'}</button>
+ <div className="railFoot"><button className="textbtn" onClick={()=>jump(p.i,at)}><RotateCcw size={15}/>重听本句</button>
+ <button className="textbtn" onClick={edit}>{ep.autoCaptions?'导入自己的字幕':'编辑字幕'}</button>
  {ep.youtube&&<a href={ep.url+'&t='+Math.floor(p.t)+'s'} target="_blank" rel="noreferrer">{p.videoError?'改在 YouTube 播放':'YouTube ↗'}</a>}</div></div>
  {translated&&<div className="videoTranslation" data-mode={mode} aria-label="当前译文" key={p.i}>
  {curr?.en&&<p lang="en">{curr.en}</p>}
