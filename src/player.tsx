@@ -128,7 +128,7 @@ export function usePlayer(ep:Episode,speed:number,notify:(s:string)=>void,visibl
   function attach(){
    if(cancelled||initiated||!w.YT?.Player||!document.getElementById('yt-target'))return
    initiated=true
-   yt.current=new w.YT.Player('yt-target',{videoId:ep.youtube,width:'100%',height:'100%',playerVars:{playsinline:1,origin:window.location.origin,rel:0,cc_lang_pref:'de',cc_load_policy:1},events:{
+   yt.current=new w.YT.Player('yt-target',{videoId:ep.youtube,width:'100%',height:'100%',playerVars:{playsinline:1,origin:window.location.origin,rel:0,cc_lang_pref:'de',...(ep.autoCaptions?{}:{cc_load_policy:1})},events:{
     onReady:({target:a}:any)=>{
      if(cancelled)return
      ytReady.current=true;videoFail(false)

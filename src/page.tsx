@@ -5,6 +5,7 @@ import {device,stopDevice} from './device'
 import {lessons,narrate,glossFor,tokenize,type Line,type Episode,type Meaning,type Phrase} from './content'
 import {type Card,type Save,read,write,say,hush,stamp,idFor,translate,coach,dateKey} from './util'
 import {captionParts,currentTimecode,useFollow,FollowToggle,CueRail,VideoTitle} from './follow'
+import {munich,munichSentenceFor} from './munich'
 import {adjustVoiceSpeed} from './sound'
 import {Hero,usePlayer,Speed} from './player'
 import {Talk} from './talk'
@@ -69,6 +70,16 @@ export default function Home(){
   setMine(imports)
   const savedCards=read<Card[]>('cards',[])
   if(personal)for(const card of savedCards)if(card.ep==='munich'&&personal.lines[card.at]?.de===card.context)card.ep=personal.id
+  if(!read('munich-sentences-v1',false)){
+   const pos=read('pos-munich',0)
+   for(const card of savedCards){
+    if(card.ep!==munich.id)continue
+    card.at=munichSentenceFor(card.at,card.onset,card.de)
+    card.onset=munich.lines[card.at].t
+    card.stamp=stamp(card.onset)
+   }
+   if(write('cards',savedCards)&&write('pos-munich',munichSentenceFor(pos)))write('munich-sentences-v1',true)
+  }
   setCards(savedCards);setId(read('episode','umweg'));const newMode=read<string>('mode','三语');modeSet(newMode==='德英'||newMode==='德语'?newMode:'三语');setSpeed(read('speed',1));allow(read('online',false));setAuto(read('auto',true))
   const tick=()=>{day(dateKey());time(Date.now())};tick();const timer=setInterval(tick,30000)
   ready(true);window.speechSynthesis?.getVoices()
@@ -175,7 +186,7 @@ export default function Home(){
  <div className="modes">{(['德语','德英','三语'] as Mode[]).map(m=><button key={m} aria-pressed={m===mode} onClick={()=>{modeSet(m);write('mode',m)}}>{m}</button>)}</div>
  <FollowToggle {...study} area="学习区"/></div>
  {(ep.youtube||ep.media||ep.stream)&&<div className="syncbar"><span>字幕校时</span><button onClick={()=>p.adjust(p.offset-.5)}>提前 0.5 秒</button><button title="重置" onClick={()=>p.adjust(0)}>{p.offset>0?'+':''}{p.offset} s</button><button onClick={()=>p.adjust(p.offset+.5)}>延后 0.5 秒</button></div>}
- {ep.autoCaptions&&<div className="sourceNotice">原视频的 {ep.autoCaptions} 条德语自动字幕按时间跟随，同一秒的字幕合并显示。英中译文按语意分组，个别听写可能有误。</div>}
+ {ep.autoCaptions&&<div className="sourceNotice">德语自动字幕已按整句整理，个别转写和起点可能有误。{ep.raw&&<a href={ep.raw} target="_blank" rel="noreferrer">查看原始分行</a>}</div>}
  {(ep.media||ep.youtube)&&ep.approx&&<div className="sourceNotice">文稿按字数估算时间，导入带时间戳的字幕可更准确地同步。</div>}
  {ep.stream&&<div className="sourceNotice excerpt"><span><a target="_blank" href={ep.url} rel="noreferrer">{ep.from}</a> · {stamp(ep.offset||0)} 起</span><button className="textbtn" onClick={p.toggleOriginal}>{p.original?'原声 · 切换到慢读':'慢读 · 切换到原声'}</button></div>}
  {ep.url&&!ep.stream&&!ep.youtube&&<div className="sourceNotice">{ep.from} · 以下为独立练习对话，<a href={ep.url} target="_blank" rel="noreferrer">收听原节目</a></div>}

@@ -1,18 +1,21 @@
-import type {Episode,Line,Phrase} from './content'
-import groups from './munich-captions.json'
+import type {Episode,Phrase} from './content'
+import {lines, originalCount, legacyStarts} from './munich-captions.json'
 
-// Keep every original YouTube cue in the data. The export has whole-second
-// precision, so cues sharing a start time are highlighted and replayed together.
-const lines:Line[]=groups.map(({captions,en,zh})=>{
- let de=''
- const cues:[number,number][]=[]
- for(const part of captions){
-  if(de)de+=' '
-  if(cues.at(-1)?.[0]!==part.t)cues.push([part.t,de.length])
-  de+=part.de
+// One row is one complete thought, with its own translation, seek and loop.
+// An earlier release saved indexes of translation blocks and cue-level times.
+export function munichSentenceFor(oldIndex:number,onset?:number,text?:string){
+ const t=onset??legacyStarts[oldIndex]??0
+ const i=Math.max(0,lines.findLastIndex(l=>l.t<=t))
+ if(!text)return i
+ const needle=text.trim().toLowerCase()
+ const matches=(n:number)=>lines[n]?.de.toLowerCase().includes(needle)
+ if(matches(i))return i
+ // Short adjoining replies sometimes shared the same whole-second timecode.
+ for(let n=i+1;n<lines.length&&lines[n].t<(legacyStarts[oldIndex+1]??t+2);n++){
+  if(matches(n))return n
  }
- return {t:captions[0].t,de,en,zh,cues}
-})
+ return i
+}
 
 function phrase(mark:string,de:string,en:string,zh:string,note:string):Phrase{
  const at=lines.findIndex(line=>line.de.includes(mark))
@@ -23,7 +26,7 @@ function phrase(mark:string,de:string,en:string,zh:string,note:string):Phrase{
 export const munich:Episode={
  id:'munich',youtube:'sw1QmNncWz4',url:'https://www.youtube.com/watch?v=sw1QmNncWz4',
  title:'München · Was habt ihr heute vor?',zh:'慕尼黑街访 · 今天有什么安排？',level:'B1',from:'Easy German · 慕尼黑街访',duration:904,
- lines,autoCaptions:groups.reduce((n,g)=>n+g.captions.length,0),
+ lines,autoCaptions:originalCount,raw:'./munich-original.txt',
  phrases:[
   phrase('zum allerersten Mal','zum allerersten Mal','for the very first time','头一回，第一次','aller- 加强语气，强调以前一次也没有过。'),
   phrase('Was haben Sie heute noch vor?','Was haben Sie heute noch vor?','What else do you have planned today?','您今天还有什么安排？','vorhaben 是可分动词。问朋友时可以说 Was hast du heute noch vor?'),

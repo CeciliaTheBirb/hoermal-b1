@@ -55,7 +55,7 @@ export function CueRail({ep,p,mode,edit}:{ep:Episode,p:Player,mode:string,edit:(
  const translated=useMemo(()=>mode!=='德语'&&ep.lines.some(l=>l.en||(mode==='三语'&&l.zh)),[ep,mode])
  const jump=(i:number,t:number)=>{box.set(true);p.seek(i,true,t)}
  return <><div className="rail">
- <div className="railTop"><b>同步字幕</b><span>{stamp(p.t)}</span><FollowToggle {...box} area="视频字幕"/></div>
+ <div className="railTop"><b>{ep.autoCaptions?'整句字幕':'同步字幕'}</b><span>{stamp(p.t)}</span><FollowToggle {...box} area="视频字幕"/></div>
  <div className="cueScroll" ref={box.ref} {...box.handlers} tabIndex={0} role="region" aria-label="滚动字幕">
  {cues.map(({t,text,i},k)=><button key={k} aria-current={i===p.i&&at===t?'true':undefined} className={'cueRow '+(i===p.i&&at===t?'activeCue':'')} onClick={()=>jump(i,t)}><span>{stamp(t)}</span><b lang="de">{text}</b></button>)}
  </div>
