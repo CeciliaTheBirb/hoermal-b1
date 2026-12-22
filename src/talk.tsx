@@ -11,9 +11,9 @@ import {idFor,read,write,coach,translate,hush} from './util'
 import {topics,localAnswer,cleanAsk,correction} from './topics'
 type Msg={me?:string,line?:Meaning,tip?:string,learn?:Meaning,source?:string}
 export function Talk({defaultPhrase,auto,net,ai,speed,change,today,cards,speak,save,notify,settings}:Common&{defaultPhrase:string,auto:boolean,net:boolean,ai:boolean,speed:number,change:(s:number)=>void,today:string,settings:()=>void}){
- const linked=lessons.findIndex(e=>e.phrases.some(p=>p.de===defaultPhrase)||e.lines.some(p=>p.de===defaultPhrase))
+ const linked=lessons.find(e=>e.phrases.some(p=>p.de===defaultPhrase)||e.lines.some(p=>p.de===defaultPhrase))
  const sourceIdx=topics.findIndex(t=>t.slice(1).some(x=>x.split('|')[0]===defaultPhrase))
- const defaultIdx=defaultPhrase?(linked>=0?([1,0,4,4,2,3,5][linked]??1):sourceIdx>=0?sourceIdx:1):Math.abs(Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000))%topics.length
+ const defaultIdx=defaultPhrase?(linked?({berlin:1,food:0,coffee:3,umweg:5,munich:1}[linked.id]??1):sourceIdx>=0?sourceIdx:1):Math.abs(Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000))%topics.length
  const [idx,select]=useState(defaultIdx),[dialog,show]=useState(false),[input,type]=useState(''),[busy,wait]=useState(false),[lang,language]=useState('de-DE'),[listening,hear]=useState(false),[help,ask]=useState(false),[micHelp,showMic]=useState(false),[autoplay,toggle]=useState(true)
  const t=topics[idx],key='talk-b1-'+today+'-'+idx+'-'+defaultPhrase
  const [log,setLog]=useState<Msg[]>([]),[step,advance]=useState(0)
@@ -22,12 +22,13 @@ export function Talk({defaultPhrase,auto,net,ai,speed,change,today,cards,speak,s
  const [phase,status]=useState('准备好就开始'),[keyboard,showKeyboard]=useState(false)
  const live=useRef(false),turn=useRef(0),spokenLang=useRef('de-DE'),sequence=useRef(0)
  const callbacks=useRef({process:async(s:string)=>{},listen:()=>{}})
- const [engine,chooseEngine]=useState<'browser'|'local'>('browser')
+ const [engine,chooseEngine]=useState<'browser'|'local'>('local')
  const [reason,setReason]=useState(''),[starting,connect]=useState(false)
+ const normalLang=engine==='local'?'auto':'de-DE'
  const meter=useRef<HTMLDivElement>(null),mic=useRef<TalkMic|null>(null)
  const typing=useRef(false),pace=useRef(speed)
  pace.current=speed
- useEffect(()=>{chooseEngine(read('asr','browser'))},[])
+ useEffect(()=>{chooseEngine(read('asr','local'))},[])
  function cut(){
   ++turn.current
   const r=rec.current;rec.current=null
@@ -56,8 +57,9 @@ export function Talk({defaultPhrase,auto,net,ai,speed,change,today,cards,speak,s
   }
   next()
  }
- async function prepare(asr:'local'|'browser',first?:string){
+ async function prepare(asr:'local'|'browser',first?:string,override?:string){
   cut();release();connect(true);showMic(false);showKeyboard(false);typing.current=false
+  spokenLang.current=override??(asr==='local'?'auto':'de-DE');language(spokenLang.current)
   chooseEngine(asr);write('asr',asr)
   let opened=false
   const voice=new TalkMic(asr==='local',{
@@ -72,19 +74,19 @@ export function Talk({defaultPhrase,auto,net,ai,speed,change,today,cards,speak,s
   if(first)readTurn([first]);else listenNext()
  }
  function begin(){
-  sequence.current++;live.current=true;mode('call');language('de-DE');spokenLang.current='de-DE'
+  sequence.current++;live.current=true;mode('call')
   type('');ask(false);showMic(false);showKeyboard(false);prime()
   const first=initial();record([first],0)
   void prepare(engine,first.line!.de)
  }
  function finish(){
-  live.current=false;sequence.current++;cut();release();connect(false);wait(false);type('');mode('summary')
+  live.current=false;sequence.current++;cut();release();connect(false);wait(false);type('');mode('summary');language('de-DE')
   write(key,{log,step})
   if(box.current)box.current.scrollTop=0
  }
  function switchMic(value:string){
   spokenLang.current=value;language(value)
-  if(!mic.current){void prepare(engine);return}
+  if(!mic.current){void prepare(engine,undefined,value);return}
   cut();showMic(false);typing.current=false;showKeyboard(false);listenNext()
  }
  function typeInstead(){
@@ -114,8 +116,8 @@ export function Talk({defaultPhrase,auto,net,ai,speed,change,today,cards,speak,s
   if(!sent.trim()||busy)return
   const token=sequence.current
   cut()
-  const s=sent.trim(),isHelp=help||(call&&spokenLang.current!=='de-DE')||/[\u4e00-\u9fff]/.test(s)||/^(hi there|i |i'm |i’m |how |what |can you|could you|yesterday |today |we |my |it |do you |please )/i.test(s)
-  if(call){spokenLang.current="de-DE";language("de-DE")}
+  const s=sent.trim(),isHelp=help||(call&&!typing.current&&['zh-CN','en-US'].includes(spokenLang.current))||/[\u4e00-\u9fff]/.test(s)||/^(hi there|i |i'm |i’m |how |what |can you|could you|yesterday |today |we |my |it |do you |please )/i.test(s)
+  if(call){spokenLang.current=normalLang;language(normalLang)}
   const next=[...log,{me:s}];setLog(next);type('');wait(true);ask(false)
   let msg:Msg={},n=step
   const cue=asMeaning(t[step+5]),context=question.de+' · '+s
@@ -123,16 +125,16 @@ export function Talk({defaultPhrase,auto,net,ai,speed,change,today,cards,speak,s
    if(ai){
     const out=await coach('chat',{topic:t[0],practice:defaultPhrase,previous:log.slice(-6),user:isHelp?cleanAsk(s):s,isHelp})
     if(![out.de,out.en,out.zh].every(x=>typeof x==='string'))throw Error()
-    msg={line:{de:out.de,en:out.en,zh:out.zh},tip:typeof out.tip==='string'?out.tip:'',learn:out.learn&&[out.learn.de,out.learn.en,out.learn.zh].every(x=>typeof x==='string')?out.learn:undefined};n=(step+1)%4
+    msg={line:{de:out.de,en:out.en,zh:out.zh},tip:typeof out.tip==='string'?out.tip:'',learn:out.learn&&[out.learn.de,out.learn.en,out.learn.zh].every(x=>typeof x==='string')?out.learn:undefined};if(!isHelp)n=(step+1)%4
    }else if(isHelp){
-    let learn=localAnswer(s)
+    let learn=localAnswer(s,call&&!typing.current)
     if(!learn&&net){
      const original=cleanAsk(s),cn=/[\u4e00-\u9fff]/.test(original)
      const de=await translate(original,cn?'zh':'en','de')
      const other=await translate(de,'de',cn?'en':'zh').catch(()=>'')
      learn={de,zh:cn?original:other,en:cn?other:original}
     }
-    msg=learn?{learn,tip:'可以这样说。先慢慢跟读，再用德语回答刚才的问题。'}:{tip:'内置说法里还没有这句。可以在学习设置中开启在线翻译，或先试试这个回答。',line:cue}
+    msg=learn?{learn,tip:'可以这样说。先慢慢跟读，再用德语回答刚才的问题。'}:{tip:'没找到这个说法。可以换种说法，或在学习设置里开启在线翻译。'}
    }else{
     const learn=correction(s)
     n=(step+1)%4
@@ -148,7 +150,10 @@ export function Talk({defaultPhrase,auto,net,ai,speed,change,today,cards,speak,s
   msg.source=context
   if(msg.learn&&auto)save(msg.learn,'口语',0,{topic:t[0],context,auto:true})
   record([...next,msg],n);wait(false)
-  if(call){readTurn([msg.learn?.de,msg.line?.de].filter(Boolean) as string[]);return}
+  if(call){
+   if(isHelp&&!msg.learn){notify(msg.tip||'这句暂时没听懂，请再说一次。');readTurn([question.de]);return}
+   readTurn([msg.learn?.de,msg.line?.de].filter(Boolean) as string[]);return
+  }
   const spoken=msg.learn||msg.line;if(autoplay&&spoken)speak(spoken.de)
  }
  function hint(){
@@ -177,13 +182,15 @@ export function Talk({defaultPhrase,auto,net,ai,speed,change,today,cards,speak,s
  <div className="segments micChoices">{(['browser','local'] as const).map(v=><button key={v} aria-pressed={engine===v} onClick={()=>{chooseEngine(v);write('asr',v)}}>{v==='browser'?'浏览器识别':'本机识别'}</button>)}</div>
  <button className="primary" onClick={begin}><Mic size={19}/>开始对话</button>
  <div className="voiceTools"><button className="textbtn" onClick={()=>mode('text')}>文字练习</button>{log.some(m=>m.me)&&<button className="textbtn" onClick={()=>mode('summary')}>上次对话稿</button>}</div>
- <small>{engine==='local'?'首次下载 Whisper 语音模型，之后在本机处理。语音转写需要一点时间。':'浏览器可能通过其语音服务处理声音。接话不及时，可以切到本机识别。'}网站只保存文字记录。</small>
+ <small>{engine==='local'?'中德自动识别。说德语时稍停半秒，直接问「火车站用德语怎么说？」首次需下载约 80 MB 的 Whisper Base 模型，声音在本机处理。':'默认听德语，问中文前需切换语言。浏览器可能把声音发给语音服务。想直接换语言，请用本机识别。'}网站只保存文字记录。</small>
  </>:<>
  <div className={'inputLevel '+(listening?'live':'')}><span>{listening?'麦克风收音':starting?'连接中':keyboard?'键盘输入':'收音暂停'}</span><div ref={meter}><i/></div><span>{engine==='local'?'本机识别':'浏览器识别'}</span></div>
  <div className="voiceTools">
+ {engine==='local'&&<button disabled={busy||starting} aria-pressed={lang==='auto'} className={lang==='auto'?'chosen':''} onClick={()=>switchMic('auto')}>中德自动</button>}
  {(['de-DE' ,'zh-CN','en-US'] as const).map((v,i)=><button key={v} disabled={busy||starting} className={lang===v?'chosen':''} onClick={()=>switchMic(v)}>{['说德语','用中文问','Ask in English'][i]}</button>)}
  </div>
- <p>用中文或英文求助后会自动切回德语。{auto?'求助学到的说法会记进复习本。':''}</p>
+ <p>{lang==='auto'?'说德语时稍停半秒，直接用中文问「……怎么说？」':engine==='local'?'这一句按所选语言识别，之后恢复中德自动。':'说中文前点「用中文问」，下一轮自动恢复德语。'}{auto?'求助学到的说法会记进复习本。':''}</p>
+ {log.at(-2)?.me&&<div className="heardLine" aria-live="polite"><span>听到的是「{log.at(-2)?.me}」</span>{log.at(-1)?.learn&&<strong lang="de">{log.at(-1)?.learn?.de}</strong>}</div>}
  {micHelp&&<p className="danger">{reason}</p>}
  <div className="voiceTools">{micHelp&&<button disabled={busy||starting} onClick={()=>prepare(engine,question.de)}>重连麦克风</button>}
  <button disabled={busy||starting} onClick={()=>prepare(engine==='local'?'browser':'local',question.de)}>{engine==='local'?'切换到浏览器识别':'切换到本机识别'}</button></div>

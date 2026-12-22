@@ -9,6 +9,7 @@ import {adjustVoiceSpeed} from './sound'
 import {Hero,usePlayer,Speed} from './player'
 import {Talk} from './talk'
 import {Review} from './review'
+import {SelectionTools} from './selection'
 import {Library,Import} from './library'
 export type Common={cards:Card[],save:Save,speak:(s:string)=>void,notify:(s:string)=>void}
 type Mode='德语'|'德英'|'三语'
@@ -36,7 +37,7 @@ export function Modal({close,children,title,small=false}:{close:()=>void,childre
 }
 export default function Home(){
  const [tab,setTab]=useState(0),[eid,setId]=useState('umweg'),[mine,setMine]=useState<Episode[]>([]),[weekly,setWeekly]=useState<Episode[]>([])
- const eps=[...lessons,...weekly.filter(w=>!mine.some(m=>m.id===w.id)),...mine],ep=eps.find(e=>e.id===eid)||eps[0]
+ const eps=[...lessons.filter(l=>!mine.some(m=>m.id===l.id)),...weekly.filter(w=>!mine.some(m=>m.id===w.id)),...mine],ep=eps.find(e=>e.id===eid)||eps.find(e=>e.id==='umweg')||eps[0]
  const [cards,setCards]=useState<Card[]>([]),[mode,modeSet]=useState<Mode>('三语'),[speed,setSpeed]=useState(1),[pop,setPop]=useState<Pop|null>(null)
  const [toast,msg]=useState(''),timer=useRef<any>(null),[modal,show]=useState(''),[hosted,enable]=useState(false),[net,allow]=useState(false)
  const [localAI,local]=useState(false),[percent,progress]=useState(-1),[failed,fail]=useState(false)
@@ -78,15 +79,15 @@ export default function Home(){
  const known=(s:string)=>s.toLowerCase().normalize('NFC').replace(/[^À-ɏa-z0-9]/gi,'')
  const learned=new Set(cards.filter(c=>c.type!=='整句'||c.de.split(/\s+/).length<=14).map(c=>known(c.de)))
  const suggested=ep.phrases.filter(q=>!learned.has(known(q.de))&&!learned.has(known(q.mark))&&!cards.some(c=>c.ep===ep.id&&c.at===q.at&&c.type==='整句'))
- const save:Save=(info,type,at,chat,note)=>{
+ const save:Save=(info,type,at,chat,note,selection)=>{
   const id=idFor(info.de)
   if(saved(info.de)){
    if(chat?.auto)return
    setCards(old=>old.filter(x=>x.id!==id));notify('已从复习本移除');return
   }
   const row=ep.lines[at],wordAt=row?.de.indexOf(ep.phrases.find(x=>known(x.de)===known(info.de))?.mark||info.de)
-  const onset=chat?undefined:pop?.info.de===info.de&&pop?.time!==undefined?pop.time:row?.cues?.findLast(c=>c[1]<=wordAt)?.[0]
-  const ts=Date.now(),entry:Card={de:info.de,en:info.en,zh:info.zh,id,type,onset,source:chat?chat.topic:ep.title,at,ep:chat?undefined:ep.id,context:chat?chat.context:ep.lines[at]?.de,stamp:chat?dateKey():stamp((ep.offset||0)+(onset??ep.lines[at]?.t??0)),created:ts,due:ts,stage:0,note:chat?.note||note}
+  const onset=selection?selection.onset:chat?undefined:pop?.info.de===info.de&&pop?.time!==undefined?pop.time:row?.cues?.findLast(c=>c[1]<=wordAt)?.[0]
+  const ts=Date.now(),entry:Card={de:info.de,en:info.en,zh:info.zh,id,type,onset,source:chat?chat.topic:ep.title,at,ep:chat?undefined:ep.id,context:selection?.context??chat?.context??ep.lines[at]?.de,stamp:chat?dateKey():stamp((ep.offset||0)+(onset??ep.lines[at]?.t??0)),created:ts,due:ts,stage:0,note:chat?.note||note}
   setCards(old=>[entry,...old.filter(x=>x.id!==id)]);time(ts);notify(chat?.auto?'已把这句说法记进复习本':'已加入复习本')
  }
  function go(n:number){history.replaceState(null,'',location.pathname+location.search+['#listen','#talk','#review'][n]);p.pause();setTab(n);setPop(null);show('');window.scrollTo(0,0)}
@@ -125,6 +126,8 @@ export default function Home(){
  const common={cards,speak,save,notify}
  const startTalk=(phrase='')=>{setTopic(phrase);go(1)}
  const segmented=useMemo(()=>ep.lines.some(l=>(l.cues?.length||0)>1),[ep])
+ // Focusable inline words block native drag selection in Chromium.
+ const [keyboardWords,setKeyboardWords]=useState(false)
  const studyRows=useMemo(()=>tab!==0?null:ep.lines.map((l,i)=>{
  const parts=captionParts(l),phrases=suggested.filter(x=>x.at===i)
  const spans=phrases.map(x=>({start:l.de.indexOf(x.mark),len:x.mark.length,p:x})).filter(x=>x.start>=0)
@@ -134,12 +137,12 @@ export default function Home(){
  let offset=from
  return <div className={'line '+(active?'active':'')} aria-current={active?'true':undefined} key={i+'-'+part}>
  <button className="stamp" title="从这句开始播放" aria-label={'播放 '+stamp(t)} onClick={()=>{study.set(true);active&&p.playing?p.pause():p.seek(i,true,t)}}>{active?<AudioLines size={15}/>:<Play size={13} fill="currentColor"/>}{stamp(t)}</button>
- <div className="words"><div className="de" lang="de">{tokenize(text).map((word,j)=>{
+ <div className="words"><div className="de" lang="de" data-from={from} data-row={i}>{tokenize(text).map((word,j)=>{
  const start=offset;offset+=word.length
  if(!(j%2))return word
  const index=wordIndex++,key=i+'-'+index
  const hit=spans.find(s=>start>=s.start&&start<s.start+s.len)
- return <button key={j} data-pos={start} className={'word '+(active&&l.cues?'segment ':'')+(hit?'marked ':'')+(active&&p.word===start?'spoken ':'')+(pop&&highlight===key?'look':'')} onClick={e=>{hi(key);askPop(e,glossFor(l,index,word),i,hit?.p)}}>{word}</button>
+ return <span key={j} role="button" tabIndex={keyboardWords?0:undefined} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.currentTarget.click()}}} data-pos={start} className={'word '+(active&&l.cues?'segment ':'')+(hit?'marked ':'')+(active&&p.word===start?'spoken ':'')+(pop&&highlight===key?'look':'')} onClick={e=>{if(window.getSelection()?.isCollapsed){hi(key);askPop(e,glossFor(l,index,word),i,hit?.p)}}}>{word}</span>
  })}</div>
  {last&&<>
  {(mode==='德英'||mode==='三语')&&l.en&&<div className="en" lang="en">{highlightTranslation(l.en,pop?.at===i?pop.info.en:'',true)}</div>}
@@ -150,7 +153,7 @@ export default function Home(){
  </div>
  <Mark saved={saved(l.de)} label="整句" onClick={()=>save(l,'整句',i)}/></div>
  })
- }),[ep,mode,p.i,focus,p.word,p.playing,cards,pop,highlight,ai,net,tab,speed,p.offset,p.original,p.duration])
+ }),[ep,mode,keyboardWords,p.i,focus,p.word,p.playing,cards,pop,highlight,ai,net,tab,speed,p.offset,p.original,p.duration])
  return <><header><div className="wrap top"><button className="brand" onClick={()=>go(0)}><img src="./favicon.svg" alt=""/>Hör mal!</button>
  <nav>{tabs.map((name,i)=>{const Icon=icons[i];return <button key={i} onClick={()=>{if(i===1)setTopic('');go(i)}} aria-current={tab===i?'page':undefined}><Icon size={20}/>{name}{i===2&&pending>0&&<span className="badge">{pending}</span>}</button>})}</nav>
  <div className="headright"><button className="importBtn" onClick={()=>{setEdit(undefined);open('import')}}><Upload size={17}/>导入素材</button>
@@ -161,25 +164,30 @@ export default function Home(){
  {(ep.youtube||ep.video)&&<section className="screen paper"><div className="picture" key={ep.id}>{ep.youtube?<div id="yt-target"/>:<video controls playsInline ref={p.screen} onRateChange={e=>{const v=e.currentTarget;if(v.readyState&&v.playbackRate!==speed&&v.playbackRate>0){setSpeed(v.playbackRate);write("speed",v.playbackRate)}}} onSeeked={e=>p.sync(e.currentTarget.currentTime,!e.currentTarget.paused)} onTimeUpdate={e=>p.sync(e.currentTarget.currentTime,!e.currentTarget.paused)} onPlay={e=>p.sync(e.currentTarget.currentTime,true)} onPause={e=>p.sync(e.currentTarget.currentTime,false)} onLoadedMetadata={e=>{e.currentTarget.playbackRate=speed}}/>}</div><CueRail ep={ep} p={p} mode={mode} edit={()=>{setEdit(ep);open('import')}}/></section>}
  <div className="split">
  <section className={"paper transcript "+(film?"filmStudy":"")}>
- <div className="panelHead"><h2><BookOpenText className="txtIcon" size={22}/>对照文稿</h2>
+ <div className="panelHead"><h2><BookOpenText className="txtIcon" size={22}/>{ep.guide?'分段听力练习':'对照文稿'}</h2>
  <div className="modes">{(['德语','德英','三语'] as Mode[]).map(m=><button key={m} aria-pressed={m===mode} onClick={()=>{modeSet(m);write('mode',m)}}>{m}</button>)}</div>
  <FollowToggle {...study} area="学习区"/></div>
  {(ep.youtube||ep.media||ep.stream)&&<div className="syncbar"><span>字幕校时</span><button onClick={()=>p.adjust(p.offset-.5)}>提前 0.5 秒</button><button title="重置" onClick={()=>p.adjust(0)}>{p.offset>0?'+':''}{p.offset} s</button><button onClick={()=>p.adjust(p.offset+.5)}>延后 0.5 秒</button></div>}
+ {ep.guide&&<div className="sourceNotice">下方是按主题编写的听力问题，时间为大致分段。逐句字幕请在视频中开启 CC，也可导入自己的文稿。</div>}
  {(ep.media||ep.youtube)&&ep.approx&&<div className="sourceNotice">文稿按字数估算时间，导入带时间戳的字幕可更准确地同步。</div>}
  {ep.stream&&<div className="sourceNotice excerpt"><span><a target="_blank" href={ep.url} rel="noreferrer">{ep.from}</a> · {stamp(ep.offset||0)} 起</span><button className="textbtn" onClick={p.toggleOriginal}>{p.original?'原声 · 切换到慢读':'慢读 · 切换到原声'}</button></div>}
  {ep.url&&!ep.stream&&!ep.youtube&&<div className="sourceNotice">{ep.from} · 以下为独立练习对话，<a href={ep.url} target="_blank" rel="noreferrer">收听原节目</a></div>}
  {ep.aligned&&<div className="sourceNotice">已用本机音视频匹配句子，未匹配处按相邻时间估算。</div>}
  {ep.corrected&&<div className="sourceNotice">按 YouTube 自动字幕的起点同步，浅黄色为当前片段。已按上下文校订，尚未逐句听校。点视频旁的短句即可跳听。</div>}
- <div className="rows" data-mode={mode} data-segmented={segmented} ref={study.ref} {...study.handlers} aria-label="学习区字幕" role="region" tabIndex={0}>
+ <div className="rows" data-mode={mode} data-segmented={segmented} ref={study.ref} {...study.handlers} onPointerDownCapture={()=>setKeyboardWords(false)} onKeyDownCapture={e=>{if(e.key==='Tab')setKeyboardWords(true)}} aria-label="学习区字幕" role="region" tabIndex={0}>
  {studyRows}</div>
+ <p className="selectionTip">点词查义，划选德语收藏短语，点右侧书签收藏整句。</p>
+ <SelectionTools key={ep.id} ep={ep} save={save} saved={saved} pause={p.pause}/>
  </section>
  <aside><section className="paper phrases">
  <div className="panelHead"><h2><Highlighter size={22} className="goldIcon"/>地道表达 <span className="count">{suggested.length}</span></h2></div>
- {suggested.map((q,i)=><div key={i} className="phrase">
+ {!!suggested.length&&<div key={ep.id} className="phraseList" role="region" aria-label="地道表达" tabIndex={suggested.length>5?0:undefined}>
+ {suggested.map(q=><div key={q.at+'-'+q.de} className="phrase">
  <div className="phraseinfo"><div><button className="phraseName" lang="de" onClick={e=>askPop(e,q,q.at,q,'表达')}>{q.de}</button><button aria-label={'朗读 '+q.de} className="pronounce" onClick={()=>speak(q.de)}><Volume2 size={17}/></button></div>
  <p>{q.zh||q.en||'点开查看原句'}</p></div>
  <button className={'plus '+(saved(q.de)?'added':'')} aria-label={(saved(q.de)?'取消收藏 ':'收藏 ')+q.de} onClick={()=>save(q,'表达',q.at,undefined,q.note)}>{saved(q.de)?<Check size={18}/>:<Plus size={18}/>}</button>
  </div>)}
+ </div>}
  {!suggested.length&&!!ep.phrases.length&&<div className="empty scored"><Check size={27}/><p>这期的表达你已全部收藏。</p><button className="textbtn" onClick={()=>go(2)}>去复习本练习</button></div>}
  {!ep.phrases.length&&<p className="muted pad">暂时没识别到常用表达。可以点文稿中的单词或收藏整句。</p>}
  <button className="practiceNext" onClick={()=>startTalk((suggested[0]||ep.phrases[0])?.de)}><MessageCircle size={18}/>用本期表达练口语<ChevronRight size={16}/></button></section>
@@ -192,7 +200,7 @@ export default function Home(){
  {pop.info.en||pop.info.zh?<><p>{pop.info.en}</p><p>{pop.info.zh}</p></>:<><div className="muted">可查询译文，或收藏后在复习本中编辑。</div>
  <button className="textbtn" onClick={()=>lookup(pop)}>{ai?'在线查询':'通过 MyMemory 查询此项'}</button></>}
  {pop.phrase&&<div className="popNote">{pop.kind==='单词'&&<button className="phraseName" onClick={()=>setPop({...pop,kind:'表达',info:pop.phrase!})}>{pop.phrase.de} · {pop.phrase.zh}</button>}<p>{pop.phrase.note}</p></div>}
- <div className="actions"><button className="secondary" onClick={()=>{p.seek(pop.at,true,pop.time);setPop(null);hi('');study.set(true)}}><Play size={15}/>听原句</button>
+ <div className="actions"><button className="secondary" onClick={()=>{p.seek(pop.at,true,pop.time);setPop(null);hi('');study.set(true)}}><Play size={15}/>{ep.guide?'听本段':'听原句'}</button>
  <button className="primary" onClick={()=>{save(pop.info,pop.kind,pop.at,undefined,pop.phrase?.note);setPop(null);hi('')}}>{saved(pop.info.de)?<Check size={16}/>:<Plus size={16}/>}{saved(pop.info.de)?'已加入复习本':'加入复习本'}</button></div>
  </div></>}
  {modal==='settings'&&<Modal title="学习设置" small close={()=>show('')}><div className="setting"><span>德语语速</span><Speed speed={speed} change={change}/></div>
@@ -202,7 +210,7 @@ export default function Home(){
  <p className="muted">{localAI?'已启用本机陪练，对话和翻译在此设备上处理。':hosted?'已连接智能陪练。对话和需要分析的文稿会发送至 OpenAI。':'当前使用内置情景陪练，支持常用表达和日常对话。'}</p>
  <div className="setting"><strong>Birb 的学习记录</strong>{cards.length} 条收藏</div><p className="muted">复习本、导入素材和对话记录只保存在当前浏览器。更换设备或清除网站数据后无法找回。内置练习使用预先录制的德语神经合成语音。新导入的纯文字和实时生成的内容会使用设备上的德语语音。</p>
  <button className="primary full" onClick={()=>show('')}>完成</button></Modal>}
- {modal==='library'&&<Library {...{eps,choose:(id:string,play?:boolean)=>{choose(id);if(play){if(ep.id===id)p.seek(0,true);else (window as any).hoermalPlay=id}},mine,ep,notify}} upload={(e)=>{setEdit(e);open('import')}} close={()=>show('')} remove={id=>{const next=mine.filter(e=>e.id!==id);setMine(next);write('mine',next);if(id===ep.id)choose('berlin')}}/>}
+ {modal==='library'&&<Library {...{eps,choose:(id:string,play?:boolean)=>{choose(id);if(play){if(ep.id===id)p.seek(0,true);else (window as any).hoermalPlay=id}},mine,ep,notify}} upload={(e)=>{setEdit(e);open('import')}} close={()=>show('')} remove={id=>{const next=mine.filter(e=>e.id!==id);setMine(next);write('mine',next);if(id===ep.id)choose('umweg')}}/>}
  {modal==='import'&&<Import ai={ai} net={net} editing={edit} close={()=>show('')} add={add} notify={notify}/>}
  {toast&&<div className="toast" role="status">{toast}</div>}
  </>

@@ -1,10 +1,11 @@
+import {munich} from './munich'
 import {journey,journeyPhrases} from './b1'
 import vocabulary from './vocabulary.json'
 import timings from './timings.json'
 export type Meaning={de:string,en:string,zh:string}
 export type Line=Meaning & {t:number,original?:string,cues?:[number,number][],gloss?:string[], end?:number}
 export type Phrase=Meaning & {at:number,mark:string,note:string}
-export type Episode={id:string,title:string,zh:string,level:string,from:string,lines:Line[],phrases:Phrase[],duration:number,url?:string,media?:string,narration?:string,aligned?:boolean,approx?:boolean,stream?:string,offset?:number,youtube?:string,video?:boolean,raw?:string,corrected?:boolean}
+export type Episode={id:string,title:string,zh:string,level:string,from:string,lines:Line[],phrases:Phrase[],duration:number,url?:string,media?:string,narration?:string,aligned?:boolean,approx?:boolean,stream?:string,offset?:number,youtube?:string,video?:boolean,raw?:string,corrected?:boolean,guide?:boolean}
 export const tokenize=(s:string)=>s.split(/([\p{L}\p{M}\d]+(?:['’\-][\p{L}\p{M}\d]+)*)/gu)
 export const words=(s:string)=>tokenize(s).filter((_,i)=>i%2===1)
 export const asMeaning=(s:string):Meaning=>{const [de,en,zh]=s.split('|');return {de,en,zh}}
@@ -57,20 +58,6 @@ lesson('food','Was gibt’s zu essen?','今天吃点什么？','A1',[
 '4|gleich um die Ecke|gleich um die Ecke|just around the corner|就在拐角处|形容走几步就到。Die Bäckerei ist gleich um die Ecke.',
 '7|Gehen wir los|Gehen wir los?|Shall we get going?|我们走吧？|语气轻松地提议现在出发。'
 ]),
-lesson('eg720','Neue Leute kennenlernen','怎么在德国交到朋友？','A2',[
-['Wie hast du hier Anschluss gefunden?|How did you get to know people here?|你在这儿是怎么融入大家的？','how·如何/have·完成时助动词/you·你/here·在这里/connection·人际联系/found·找到'],
-['Am Anfang kannte ich hier niemanden.|At first I didn’t know anyone here.|刚来时，我在这儿谁都不认识。','at the·在/beginning·起初/knew·认识/I·我/here·这里/no one·没有人'],
-['Dann bin ich zu einem Kochabend gegangen.|Then I went to a cooking night.|后来我去参加了一次做饭聚会。','then·后来/have·完成时助动词/I·我/to·到/a·一个/cooking evening·做饭聚会/gone·去过'],
-['Und wie bist du mit den anderen ins Gespräch gekommen?|How did you get talking to the others?|那你是怎么和其他人聊起来的？','and·那/how·怎么/have·完成时助动词/you·你/with·和/the·那些/others·其他人/into the·进入/conversation·交谈/come·进入'],
-['Ich hab einfach gefragt, ob ich helfen kann.|I just asked if I could help.|我就问了句能不能帮忙。','I·我/have·完成时助动词/just·就/asked·问过/if·是否/I·我/help·帮忙/can·能够'],
-['Das ist ja gar nicht so schwer!|That’s not so hard after all!|原来一点也不难呀！','that·那/is·是/actually·原来/at all·完全/not·不/so·那么/hard·难'],
-['Genau. Komm doch nächstes Mal mit!|Exactly. Why don’t you join me next time?|没错。下次你也一起来吧！','exactly·没错/come·来/why not·吧/next·下次/time·次/along·一起']
-],[
-'0|Anschluss gefunden|Anschluss finden|to make connections|融入新圈子|搬家、入学、换工作时都能用。',
-'1|Am Anfang|am Anfang|at first|刚开始时|讲述新经历时的自然开头。',
-'3|ins Gespräch gekommen|ins Gespräch kommen|to get talking|聊起来|mit jemandem ins Gespräch kommen，和某人聊起来。',
-'6|Komm doch nächstes Mal mit|Komm doch mit!|Why don’t you join us?|你也一起来吧！|doch 让邀请听起来更亲切。'
-],'Easy German #720 · 同主题原创','https://www.easygerman.org/podcast/episodes/720')
 ]
 export const dictionary:Record<string,string>={...vocabulary}
 for(const ep of lessons) for(const line of ep.lines)words(line.de).forEach((w,i)=>dictionary[w.toLowerCase()] ||= line.gloss?.[i]||'')
@@ -79,22 +66,6 @@ export const glossFor=(line:Line,i:number,word:string)=>{
  return {de:word,en:en||'',zh:zh||''}
 }
 
-function excerpt(number:number,title:string,zh:string,start:number,duration:number,rows:[number,string,string][],ps:string[]){
- const item=lesson('clip'+number,title,zh,'A2',rows.map(([,line,g])=>[line,g]),ps,'Easy German #'+number+' · 公开节选','https://www.easygerman.org/podcast/episodes/'+number)
- item.lines.forEach((l,i)=>l.t=rows[i][0])
- return {...item,offset:start,duration,stream:'https://traffic.libsyn.com/af6cfb97-64a0-421a-aeab-b7531633e485/egp'+number+'.mp3'}
-}
-lessons.push(excerpt(720,'Danke für die Einladung','做客时怎么打招呼',95,5.8,[
- [0,'Genau. Schön, hier sein zu dürfen. Danke euch für die Einladung.|Exactly. It’s lovely to be here. Thanks for inviting us.|没错。很高兴能来这儿。谢谢你们的邀请。','exactly·没错/nice·高兴/here·这里/be·在/to·不定式标记/be allowed·有机会/thanks·谢谢/you all·你们/for·因为/the·这次/invitation·邀请'],
- [3,'Hallo, Cari, hallo, Manuel.|Hi, Cari. Hi, Manuel.|你好，卡莉。你好，曼努埃尔。','hello·你好/Cari·卡莉/hello·你好/Manuel·曼努埃尔']
-],['0|Schön, hier sein zu dürfen|Schön, hier sein zu dürfen.|It’s lovely to be here.|很高兴能来这里。|作为客人初次见面或参加活动时可以这样说。','0|Danke euch für die Einladung|Danke für die Einladung!|Thanks for the invitation!|谢谢邀请！|对一位熟人说 Danke dir，对好几位朋友说 Danke euch。']),
-excerpt(719,'Von wem?','聊到告别时的小误会',25,11,[
- [0,'Wir verabschieden uns von …|We’re saying goodbye to …|我们要告别……','we·我们/say goodbye·告别/ourselves·和 verabschieden 搭配/to·向'],
- [4,'Von wem? Von dem alten Jahr.|To whom? To the old year.|告别谁呀？告别过去的这一年。','to·向/whom·谁/to·向/the·这个/old·旧的/year·年份'],
- [5,'Nee, das machen wir nächste Woche, Janusz.|No, we’re doing that next week, Janusz.|不是啦，那是下周的事，亚努什。','no·不是啦/that·那件事/do·做/we·我们/next·下一个/week·星期/Janusz·亚努什'],
- [8,'Ah, juhu. Na dann.|Oh, hooray. Well then.|噢，太好啦。那好吧。','oh·噢/hooray·好耶/well·好吧/then·那么']
-],['0|verabschieden uns von|sich von … verabschieden|to say goodbye to …|跟……告别|可以对人说，也可以像这里一样告别旧的一年。','2|Nee|Nee|nope|不是啦|和朋友聊天时，常用 Nee 代替 Nein。','3|Na dann|Na dann.|Well then.|那好吧。|接住对方的话，表示接受或准备转到下一件事。']))
-for(const clip of lessons.slice(3))for(const l of clip.lines)words(l.de).forEach((w,i)=>dictionary[w.toLowerCase()] ||= l.gloss?.[i]||'')
 lessons.push(lesson('coffee','Der falsche Kaffee','一杯拿错的咖啡 · 原创短文','A2',[
 ['Heute Morgen hatte ich es eilig.|I was in a hurry this morning.|今天早上，我赶时间。','today·今天/morning·早上/had·当时有/I·我/it·用于固定搭配/in a hurry·着急'],
 ['Ich war schon fast an der U-Bahn, als ich merkte, dass mein Kaffee süß war.|I was almost at the subway when I noticed my coffee was sweet.|都快到地铁站了，我才发现咖啡是甜的。','I·我/was·当时/already·已经/almost·快要/at·在/the·那个/subway·地铁/when·当…时/I·我/realized·意识到/that·引出发现的事情/my·我的/coffee·咖啡/sweet·甜的/was·是'],
@@ -114,10 +85,11 @@ lessons.push(lesson('coffee','Der falsche Kaffee','一杯拿错的咖啡 · 原�
 ],'Hör mal! 原创短文'))
 
 lessons.push(lesson('umweg','Ein Umweg zum Glück','计划赶不上变化 · 临时改约','B1',journey,journeyPhrases,'Hör mal! · B1 听力'))
+lessons.push(munich)
 export function narrate(e:Episode){
  const times=(timings as Record<string,number[]>)[e.id]
  if(!times||e.stream||e.lines.length!==times.length-1)return e
  return {...e,narration:'./media/'+e.id+'.mp3',duration:times[times.length-1],lines:e.lines.map((l,i)=>({...l,t:times[i]}))}
 }
 lessons.forEach((e,i)=>{lessons[i]=narrate(e)})
-for(const row of lessons.slice(-2).flatMap(e=>e.lines))words(row.de).forEach((w,i)=>dictionary[w.toLowerCase()] ||=row.gloss?.[i]||'')
+for(const row of lessons.slice(2).flatMap(e=>e.lines))words(row.de).forEach((w,i)=>dictionary[w.toLowerCase()] ||=row.gloss?.[i]||'')

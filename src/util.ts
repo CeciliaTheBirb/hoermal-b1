@@ -1,7 +1,7 @@
 import {device,hasDevice} from './device'
 import {type Meaning,type Episode,type Line,type Phrase,lessons,asMeaning,words,timed} from './content'
 export type Card=Meaning & {onset?:number,id:string,type:'单词'|'表达'|'整句'|'口语',source:string,ep?:string,at:number,context:string,stamp:string,created:number,due:number,stage:number,note?:string}
-export type Save=(x:Meaning,kind:Card['type'],at:number,flags?:{topic:string,context:string,auto?:boolean,note?:string},note?:string)=>void
+export type Save=(x:Meaning,kind:Card['type'],at:number,flags?:{topic:string,context:string,auto?:boolean,note?:string},note?:string,selection?:{context:string,onset:number})=>void
 export const idFor=(de:string)=>de.trim().toLowerCase().replace(/[.!?。！？]+$/,'')
 export function read<T>(key:string,initial:T):T{try{const val=localStorage.getItem('hor2:'+key);if(val!==null)return JSON.parse(val)}catch{}return initial}
 export function write(key:string,x:any){try{localStorage.setItem('hor2:'+key,JSON.stringify(x));return true}catch{return false}}

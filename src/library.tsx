@@ -19,12 +19,11 @@ export function Library({eps,ep,mine,choose,remove,close,upload,notify}:{eps:Epi
  <div className="segments">{(['练习播客','Easy German','我的导入'] as const).map(l=><button key={l} onClick={()=>set(l)} aria-pressed={list===l}>{l}</button>)}</div>
  {list==='Easy German'?<>
  <div className="feedSpeed">节目播放速度<Speed speed={rate} change={speed}/></div><p className="muted">从播客公开音频链接收听节目。想逐句精听，可导入自己有权使用的音频和文稿。</p>
- <div className="clipgroup">{eps.filter(x=>x.stream).map(e=><button key={e.id} className="secondary" onClick={()=>choose(e.id)}><AudioLines size={16}/>{e.from.split(' #')[1].split(' ·')[0]} · {e.zh}</button>)}</div>
  {busy&&<p>正在获取最新单集…</p>}
- {!busy&&!feed.length&&<p>订阅源暂时不可用。可以去官网收听，或从练习播客打开同主题对话。</p>}
+ {!busy&&!feed.length&&<p>订阅源暂时不可用，可以去官网收听。</p>}
  {feed.map((f,i)=><div key={i} className="feedrow"><a href={f.url} target="_blank" rel="noreferrer">{f.title} <ExternalLink size={15}/></a><audio controls preload="none" src={f.audio} onPlay={e=>{document.querySelectorAll('audio').forEach(a=>{if(a!==e.currentTarget)a.pause()});e.currentTarget.playbackRate=rate}} onError={()=>notify('这期音频暂时无法播放，请点标题去官网收听')}/></div>)}
  <a target="_blank" rel="noreferrer" href="https://www.easygerman.org/podcast" className="textbtn">Easy German 官网 <ExternalLink size={15}/></a></>:<>
- {(list==='我的导入'?mine:eps.filter(e=>!mine.includes(e)).sort((a,b)=>(b.level==="B1"?2:Number(!!b.youtube||b.id==="coffee"))-(a.level==="B1"?2:Number(!!a.youtube||a.id==="coffee")))).map((item,i)=><div className="pick" key={item.id}>
+ {(list==='我的导入'?mine:eps.filter(e=>(e.id==='munich'||!mine.includes(e))&&!['berlin','food'].includes(e.id)).sort((a,b)=>(b.level==="B1"?2:Number(!!b.youtube||b.id==="coffee"))-(a.level==="B1"?2:Number(!!a.youtube||a.id==="coffee")))).map((item,i)=><div className="pick" key={item.id}>
  {!item.video&&!item.youtube&&!item.media&&<button className="quickPlay" aria-label={'播放 '+item.title} onClick={()=>{prime();choose(item.id,true)}}><AudioLines size={22}/>播放</button>}<button className="pickinfo" onClick={()=>choose(item.id)}><div><strong>{item.title}</strong><small>{item.zh} · {item.level} · {stamp(item.duration)}</small>{item.url&&<small>{item.from}</small>}</div></button>
  {ep.id===item.id&&<Check className="blue" size={19}/>}
  {mine.includes(item)&&<><button aria-label="编辑" className="icon" onClick={()=>upload(item)}><Pencil size={17}/></button><button aria-label="删除" className="icon" onClick={()=>ask(item.id)}><Trash2 size={18}/></button></>}
@@ -60,7 +59,7 @@ export function Import({ai,net,editing,close,add,notify}:{ai:boolean,net:boolean
  const [link,linkSet]=useState(editing?.youtube?'https://youtu.be/'+editing.youtube:new URLSearchParams(location.search).get('video')||'')
  const [yt,chooseYT]=useState(!!link)
  const youtube=yt?youtubeId(link):''
- const [file,setFile]=useState<File>(),[title,setTitle]=useState(editing?.title||''),[raw,txt]=useState(editing?.lines.map(l=>[stamp(l.t)+' '+l.de,l.en,l.zh].join(' | ')).join('\n')||'')
+ const [file,setFile]=useState<File>(),[title,setTitle]=useState(editing?.title||''),[raw,txt]=useState(editing?.guide?'':editing?.lines.map(l=>[stamp(l.t)+' '+l.de,l.en,l.zh].join(' | ')).join('\n')||'')
  const [verify,check]=useState(false),[proof,setProof]=useState(false)
  const [cloud,allow]=useState(net||ai),[busy,set]=useState(''),[error,err]=useState(''),cancel=useRef<AbortController|null>(null)
  function exit(){cancel.current?.abort();close()}
@@ -85,7 +84,7 @@ export function Import({ai,net,editing,close,add,notify}:{ai:boolean,net:boolean
    const {phrases,errors}=await enrich(lines,cloud&&ai,cloud&&!ai,set,ctl.signal)
    if(ctl.signal.aborted)return
    if(file&&!yt)await mediaDB(id,file)
-   const ep:Episode={id,aligned:!!(file&&verify),title:title.trim()||file?.name.replace(/\.[^.]*$/,'')||lines[0].de.slice(0,38),zh:youtube?'YouTube 精听':media?'我的音视频':'我的德语阅读',youtube:youtube||undefined,url:youtube?'https://www.youtube.com/watch?v='+youtube:undefined,video:!yt&&(file?file.type.startsWith('video/')||/\.(mp4|m4v|webm|mov)$/i.test(file.name):editing?.video),level:'自选',from:youtube?'YouTube':'我的导入',media:media?id:undefined,duration:length||editing?.duration||lines.at(-1)!.t+Math.max(4,words(lines.at(-1)!.de).length*.5),lines,phrases,approx:!verify&&(approx||!!youtube&&!/\d+:\d\d/.test(raw))}
+   const ep:Episode={id,aligned:!!(file&&verify),title:title.trim()||file?.name.replace(/\.[^.]*$/,'')||lines[0].de.slice(0,38),zh:youtube?(editing?.id==='munich'?'慕尼黑街访 · 我的字幕':'YouTube 精听'):media?'我的音视频':'我的德语阅读',youtube:youtube||undefined,url:youtube?'https://www.youtube.com/watch?v='+youtube:undefined,video:!yt&&(file?file.type.startsWith('video/')||/\.(mp4|m4v|webm|mov)$/i.test(file.name):editing?.video),level:'自选',from:youtube?'YouTube':'我的导入',media:media?id:undefined,duration:length||editing?.duration||lines.at(-1)!.t+Math.max(4,words(lines.at(-1)!.de).length*.5),lines,phrases,approx:!verify&&(approx||!!youtube&&!/\d+:\d\d/.test(raw))}
    add(ep);notify(errors?'已保存原文，部分译文未完成，可编辑后重试':'已添加 '+lines.length+' 句文稿')
   }catch(e:any){err(e.message||'导入未完成，请稍后重试')}finally{set('')}
  }

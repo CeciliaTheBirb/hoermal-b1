@@ -15,6 +15,7 @@ export class TalkMic{
  private draft=''
  private lang='de-DE'
  private parts:Float32Array[]=[]
+ private pauses:{at:number,length:number}[]=[]
  private speaking=false
  private elapsed=0
  private quiet=0
@@ -51,7 +52,7 @@ export class TalkMic{
      worker.onerror=unavailable
      worker.onmessage=({data})=>{
       if(this.ended)return
-      if(data.error){unavailable();return}
+      if(data.error){if(data.id===undefined)unavailable();else if(data.id===this.id)this.fail('未能转写这句话，请重连麦克风再试。');return}
       if(data.ready){clearTimeout(this.timeout);resolve(true);return}
       if(data.load!==undefined){this.h.state('下载本机模型 '+data.load+'%');return}
       if(data.id===this.id){
@@ -80,6 +81,9 @@ export class TalkMic{
   if(now-this.lastLevel>60){this.h.level(Math.min(1,rms*16));this.lastLevel=now}
   const audible=rms>Math.min(.044,Math.max(.007,this.noise*3.3))
   if(!audible&&!this.speaking)this.noise=.95*this.noise+.05*rms
+  if(this.local&&this.lang==='auto'&&audible&&this.speaking&&this.quiet>=.3){
+   this.pauses.push({at:this.elapsed-this.quiet/2,length:this.quiet})
+  }
   if(audible){this.lastSound=now;this.voiced+=d;this.quiet=0}
   else this.quiet+=d
   if(!this.speaking&&this.voiced>.085){this.speaking=true;this.h.state('听到了，继续说…')}
@@ -87,7 +91,7 @@ export class TalkMic{
   if(this.local){
    this.parts.push(data.slice());this.elapsed+=d
    if(!this.speaking&&this.elapsed>.38){this.parts.shift();this.elapsed-=d}
-   if(this.speaking&&(this.quiet>.85||this.elapsed>=25)){
+   if(this.speaking&&(this.quiet>(this.lang==='auto'?1.2:.85)||this.elapsed>=25)){
     if(this.voiced<.19){this.reset();this.h.state('我在听，直接说就好');return}
     const samples=this.parts.reduce((n,v)=>n+v.length,0)
     const all=new Float32Array(samples)
@@ -100,15 +104,19 @@ export class TalkMic{
      for(let j=a;j<b;j++)total+=all[j]
      pcm[i]=total/Math.max(1,b-a)
     }
+    // A short hesitation may separate a German answer and a Chinese question.
+    // Decode at most three parts so ordinary pauses don't cause a long delay.
+    const breaks=this.pauses.filter(p=>p.at>.65&&this.elapsed-this.quiet-p.at>.5)
+     .sort((a,b)=>b.length-a.length).slice(0,2).map(p=>Math.round(p.at*16000)).sort((a,b)=>a-b)
     this.accept=false;this.h.heard(false);this.h.state('在本机识别刚才的话…');this.parts=[]
     this.timeout=window.setTimeout(()=>this.fail('本机识别超时。可以切换浏览器识别后重试。'),30000)
-    this.worker?.postMessage({pcm,id:this.id,lang:this.lang},[pcm.buffer])
+    this.worker?.postMessage({pcm,id:this.id,lang:this.lang,breaks},[pcm.buffer])
    }
   }else if(this.speaking&&this.quiet>3&&!this.draft){
    this.fail('麦克风收到了声音，但浏览器没有返回文字。请检查识别语言，或改用本机识别。')
   }
  }
- private reset(){this.parts=[];this.elapsed=0;this.voiced=0;this.quiet=0;this.speaking=false;this.lastSound=0}
+ private reset(){this.parts=[];this.pauses=[];this.elapsed=0;this.voiced=0;this.quiet=0;this.speaking=false;this.lastSound=0}
  private deliver(text:string){
   if(!text||this.ended)return
   this.failures=0;this.pause();this.h.answer(text)

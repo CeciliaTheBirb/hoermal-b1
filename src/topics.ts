@@ -1,4 +1,5 @@
-import {asMeaning,lessons,type Meaning} from './content'
+import {pinyin} from 'pinyin-pro'
+import {asMeaning,dictionary,glossFor,words,lessons,type Meaning} from './content'
 export const topics=[
  [
   "今天吃了什么",
@@ -97,10 +98,55 @@ export const answers=[
  ['饿|hungry','Ich habe Hunger.|I’m hungry.|我饿了。']
 ]
 export const foods=['面条|noodles|Nudeln','米饭|rice|Reis','火锅|hot pot|Hotpot','披萨|pizza|Pizza','比萨|pizza|Pizza','面包|bread|Brot','饺子|dumplings|Teigtaschen','汉堡|a burger|einen Burger','沙拉|salad|Salat','拉面|ramen|Ramen','鸡蛋|eggs|Eier','寿司|sushi|Sushi','三明治|a sandwich|ein Sandwich','炒饭|fried rice|gebratenen Reis','鸡肉|chicken|Hähnchen','牛肉|beef|Rindfleisch','苹果|an apple|einen Apfel','冰淇淋|ice cream|Eis','蛋糕|cake|Kuchen','水果|fruit|Obst','意大利面|pasta|Pasta']
-export const cleanAsk=(s:string)=>s.replace(/^(how (do|can|would) (i|you) say|what.s (the )?german for|我想说|请问|用德语怎么说|怎么用德语说|怎么说|德语怎么说)\s*/i,'').replace(/\s*(这句)?(用德语|德语)?(怎么说|怎么讲|怎么表达|in german)[?？。!]*$/i,'').replace(/[“”"]/g,'').trim()
+export function cleanAsk(input:string){
+ const s=input.normalize('NFC').replace(/[“”‘’"'「」]/g,'').trim()
+ if(!/[\u4e00-\u9fff]/.test(s))return s.replace(/^(how (do|can|would) (i|you) say|what.s (the )?german for)\s*/i,'').replace(/\s*in german[?.!]*$/i,'').trim()
+ // In a mixed answer, translate the Chinese question rather than the German lead-in.
+ const question=s.slice(s.search(/[\u4e00-\u9fff]/)).replace(/\s+/g,'').replace(/[，,。？！?!、.]/g,'')
+ const language='(?:用|在)?(?:德[语語文]|[的得德][于於语語与與])(?:里|裡)?'
+ const how='(?:怎[么麼](?:说|說|讲|講|表达|表達|翻译|翻譯)|怎[样樣][说說])'
+ return question.replace(/^(?:我想问一下|我想問一下|我想说|我想說|请问|請問|那个|那個)/,'')
+  .replace(new RegExp('^(?:(?:'+language+')?'+how+'|怎[么麼]用德[语語][说說])'),'')
+  .replace(new RegExp('(?:这[句个]|這[句個]|这个词|這個詞)?(?:'+language+')?'+how+'(?:呢|啊|呀)?$'),'').trim()||question
+}
 const flat=(s:string)=>s.toLowerCase().replace(/[’]/g,"'").replace(/[\s.,!?，。！？]/g,'')
-export function localAnswer(text:string):Meaning|undefined{
+const helpWords=[
+ 'der Bahnhof|train station|火车站','die U-Bahn|subway|地铁','die Haltestelle|stop|车站','der Zug|train|火车',
+ 'der Umweg|detour|绕路','die Verspätung|delay|晚点','umsteigen|to change trains|换乘','die Fahrkarte|ticket|车票',
+ 'der Termin|appointment|预约','sich verspäten|to be late|迟到','die Verabredung|arrangement to meet|约会',
+ 'Bescheid sagen|to let someone know|说一声','der Kaffee|coffee|咖啡','die Hafermilch|oat milk|燕麦奶','der Zucker|sugar|糖',
+ 'die Überraschung|surprise|惊喜','das Wochenende|weekend|周末','die Einladung|invitation|邀请','umziehen|to move|搬家',
+ 'die Ausstellung|exhibition|展览','die Bibliothek|library|图书馆','die Arbeit|work|工作','die Freundin|female friend|女性朋友',
+ 'der Regenschirm|umbrella|雨伞','der Supermarkt|supermarket|超市','die Apotheke|pharmacy|药店'
+].map(asMeaning)
+const soundKey=(s:string)=>pinyin(s.replaceAll('車','车'),{toneType:'none'})
+const glossary=new Map<string,Meaning>()
+for(const m of [...helpWords,...foods.map(x=>{const [zh,en,de]=x.split('|');return {zh,en,de}})])glossary.set(m.zh,m)
+for(const ep of lessons)for(const l of ep.lines)words(l.de).forEach((w,i)=>{
+ const m=glossFor(l,i,w)
+ if(m.zh&&m.en&&!glossary.has(m.zh))glossary.set(m.zh,m)
+})
+for(const [de,text] of Object.entries(dictionary)){
+ const [en,zh]=text.split('·')
+ if(zh&&en&&!glossary.has(zh))glossary.set(zh,{de,en,zh})
+}
+let sounds:Map<string,Meaning|null>|undefined
+function spokenMatch(query:string){
+ if(!/^[\u4e00-\u9fff]{2,12}$/.test(query))return
+ if(!sounds){
+  sounds=new Map()
+  for(const m of glossary.values()){
+   if(!/^[\u4e00-\u9fff]{2,12}$/.test(m.zh))continue
+   const key=soundKey(m.zh)
+   sounds.set(key,sounds.has(key)?null:m)
+  }
+ }
+ return sounds.get(soundKey(query))||undefined
+}
+export function localAnswer(text:string,voice=false):Meaning|undefined{
  const query=cleanAsk(text),s=query.toLowerCase()
+ const word=glossary.get(query)||(voice&&spokenMatch(query))
+ if(word)return word
  const all=[...topics.flatMap(t=>t.slice(1).map(asMeaning)),...lessons.flatMap(e=>[...e.lines,...e.phrases])]
  const hit=all.find(x=>[x.en,x.zh].some(w=>flat(w)===flat(s)))
  if(hit)return hit
