@@ -11,6 +11,8 @@ import {type Episode,type Line,words} from './content'
 import {parseText,mediaDB,enrich,stamp,write,read} from './util'
 type Feed={audio:string,title:string,url:string}
 export function Library({eps,ep,mine,choose,remove,close,upload,notify}:{eps:Episode[],ep:Episode,mine:Episode[],choose:(s:string,play?:boolean)=>void,remove:(s:string)=>void,close:()=>void,upload:(e?:Episode)=>void,notify:(s:string)=>void}){
+ const levels=['B1','B2','A2']
+ const rank=(e:Episode)=>{const i=levels.indexOf(e.level);return i<0?levels.length:i}
  const [list,set]=useState<'练习播客'|'Easy German'|'我的导入'>('练习播客'),[feed,fill]=useState<Feed[]>([]),[busy,wait]=useState(false),[confirm,ask]=useState('')
  const [rate,setRate]=useState(read('feed-speed',1))
  function speed(n:number){setRate(n);write('feed-speed',n);document.querySelectorAll<HTMLAudioElement>('.feedrow audio').forEach(a=>{a.defaultPlaybackRate=n;a.playbackRate=n})}
@@ -23,7 +25,7 @@ export function Library({eps,ep,mine,choose,remove,close,upload,notify}:{eps:Epi
  {!busy&&!feed.length&&<p>订阅源暂时不可用，可以去官网收听。</p>}
  {feed.map((f,i)=><div key={i} className="feedrow"><a href={f.url} target="_blank" rel="noreferrer">{f.title} <ExternalLink size={15}/></a><audio controls preload="none" src={f.audio} onPlay={e=>{document.querySelectorAll('audio').forEach(a=>{if(a!==e.currentTarget)a.pause()});e.currentTarget.playbackRate=rate}} onError={()=>notify('这期音频暂时无法播放，请点标题去官网收听')}/></div>)}
  <a target="_blank" rel="noreferrer" href="https://www.easygerman.org/podcast" className="textbtn">Easy German 官网 <ExternalLink size={15}/></a></>:<>
- {(list==='我的导入'?mine:eps.filter(e=>!mine.includes(e)&&!['berlin','food'].includes(e.id)).sort((a,b)=>(b.level==="B1"?2:Number(!!b.youtube||b.id==="coffee"))-(a.level==="B1"?2:Number(!!a.youtube||a.id==="coffee")))).map((item,i)=><div className="pick" key={item.id}>
+ {(list==='我的导入'?mine:eps.filter(e=>!mine.includes(e)&&!['berlin','food'].includes(e.id)).sort((a,b)=>rank(a)-rank(b))).map((item,i)=><div className="pick" key={item.id}>
  {!item.video&&!item.youtube&&!item.media&&<button className="quickPlay" aria-label={'播放 '+item.title} onClick={()=>{prime();choose(item.id,true)}}><AudioLines size={22}/>播放</button>}<button className="pickinfo" onClick={()=>choose(item.id)}><div><strong>{item.title}</strong><small>{item.zh} · {item.level} · {stamp(item.duration)}</small>{item.url&&<small>{item.from}</small>}</div></button>
  {ep.id===item.id&&<Check className="blue" size={19}/>}
  {mine.includes(item)&&<><button aria-label="编辑" className="icon" onClick={()=>upload(item)}><Pencil size={17}/></button><button aria-label="删除" className="icon" onClick={()=>ask(item.id)}><Trash2 size={18}/></button></>}

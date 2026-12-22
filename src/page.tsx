@@ -83,10 +83,18 @@ export default function Home(){
   setCards(savedCards);setId(read('episode','umweg'));const newMode=read<string>('mode','三语');modeSet(newMode==='德英'||newMode==='德语'?newMode:'三语');setSpeed(read('speed',1));allow(read('online',false));setAuto(read('auto',true))
   const tick=()=>{day(dateKey());time(Date.now())};tick();const timer=setInterval(tick,30000)
   ready(true);window.speechSynthesis?.getVoices()
-  function section(){const name=location.hash.slice(1);if(name==='b1'){setId('umweg');write('episode','umweg');setTab(0);return}if(name==='coffee'||name==='munich'){setTab(0);setId(name);write('episode',name);return}if(name==='talk'||name==='review'||name==='listen'){p.pause();setTab(name==='talk'?1:name==='review'?2:0)}}
+  function section(){
+   const name=location.hash.slice(1)
+   if(name==='podcasts'){
+    p.pause();setTab(0);show('library')
+    history.replaceState(null,'',location.pathname+location.search+'#listen')
+    return
+   }
+   if(name==='b1'){setId('umweg');write('episode','umweg');setTab(0);return}if(name==='coffee'||name==='munich'){setTab(0);setId(name);write('episode',name);return}if(name==='talk'||name==='review'||name==='listen'){p.pause();setTab(name==='talk'?1:name==='review'?2:0)}}
   section();window.addEventListener('hashchange',section)
   enable(false)
-  fetch('./lessons.json').then(r=>r.json()).then(j=>{if(Array.isArray(j)){const w=j.filter(e=>!lessons.some(l=>l.id===e.id));for(const ep of w)if(ep.youtube)write('yt-captions-'+ep.youtube,ep.lines.map((l:Line)=>[stamp(l.t)+' '+l.de,l.en,l.zh].join(' | ')).join('\n'));setWeekly(w.map(narrate));write('weekly',w)}}).catch(()=>setWeekly(read<Episode[]>('weekly',[]).map(narrate)))
+  // Use the deployed script version so a new collection replaces a cached list.
+  fetch('./lessons.json'+new URL(import.meta.url).search,{cache:'no-cache'}).then(r=>r.json()).then(j=>{if(Array.isArray(j)){const w=j.filter(e=>!lessons.some(l=>l.id===e.id));for(const ep of w)if(ep.youtube)write('yt-captions-'+ep.youtube,ep.lines.map((l:Line)=>[stamp(l.t)+' '+l.de,l.en,l.zh].join(' | ')).join('\n'));setWeekly(w.map(narrate));write('weekly',w)}}).catch(()=>setWeekly(read<Episode[]>('weekly',[]).map(narrate)))
   function esc(e:KeyboardEvent){if(e.key==='Escape'){setPop(null);hi('')}}
   window.addEventListener('keydown',esc)
   return()=>{window.removeEventListener('hashchange',section);clearInterval(timer);window.removeEventListener('keydown',esc)}

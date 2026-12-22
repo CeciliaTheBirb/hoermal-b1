@@ -1,1 +1,2471 @@
-[]
+[
+  {
+    "id": "abendessen",
+    "title": "Was gibt der Kühlschrank her?",
+    "zh": "冰箱里还有什么？一起凑顿晚饭",
+    "level": "B1",
+    "from": "Hör mal! · B1 原创对谈",
+    "narration": "./media/abendessen.mp3",
+    "duration": 80.603,
+    "lines": [
+      {
+        "t": 0,
+        "de": "Sag mal, hast du schon was vor heute Abend?",
+        "en": "Hey, do you have plans for tonight?",
+        "zh": "哎，你今晚有安排吗？",
+        "gloss": [
+          "tell me·说说",
+          "once, just·一次，缓和语气",
+          "have·有",
+          "you·你",
+          "already, indeed·已经，确实",
+          "something·某事",
+          "planned, in vorhaben·与 hast 连用表示有安排",
+          "today·今天",
+          "evening·晚上"
+        ]
+      },
+      {
+        "t": 3.886,
+        "de": "Eigentlich wollte ich einkaufen gehen, aber bei dem Regen bleib ich lieber zu Hause.",
+        "en": "I was going to go shopping, but with all this rain I’d rather stay home.",
+        "zh": "本来想去买菜的，可雨这么大，我还是想待在家里。",
+        "gloss": [
+          "actually·其实",
+          "wanted·想",
+          "I·我",
+          "shop·买东西",
+          "go·走",
+          "but·可是",
+          "at·在…处",
+          "the·这个",
+          "rain·雨",
+          "stay·待着",
+          "I·我",
+          "instead·还是",
+          "to, too·到，太，用于不定式",
+          "home·家里"
+        ]
+      },
+      {
+        "t": 9.329,
+        "de": "Dann lass uns doch zusammen kochen. Was gibt dein Kühlschrank noch her?",
+        "en": "Then let’s cook together. What have you got left in your fridge?",
+        "zh": "那咱俩一起做饭吧。你冰箱里还能翻出点什么？",
+        "gloss": [
+          "then·然后",
+          "let·让",
+          "us, ourselves·我们，我们自己",
+          "why not·让提议更亲切",
+          "together·一起",
+          "cook·做饭",
+          "what / something·什么、某物",
+          "offers, in hergeben·能提供",
+          "your·你的",
+          "fridge·冰箱",
+          "still, another·还，再",
+          "yield, in hergeben·在 hergeben 中表示能提供"
+        ]
+      },
+      {
+        "t": 14.56,
+        "de": "Moment, ich schau mal nach. Zwei Eier, ein Stück Käse und eine halbe Zitrone.",
+        "en": "Hang on, let me check. Two eggs, a piece of cheese and half a lemon.",
+        "zh": "等下，我看看。两个鸡蛋、一块奶酪，还有半个柠檬。",
+        "gloss": [
+          "moment·瞬间",
+          "I·我",
+          "look·看看",
+          "once, just·一次，缓和语气",
+          "check, in nachschauen·和 schau 一起表示查看",
+          "two·两",
+          "eggs·鸡蛋",
+          "a·一",
+          "piece, bit·一块，一点",
+          "cheese·奶酪",
+          "and·和、然后",
+          "a·一个",
+          "half·半",
+          "lemon·柠檬"
+        ]
+      },
+      {
+        "t": 21.1,
+        "de": "Damit kommen wir nicht weit. Hast du zufällig noch Kartoffeln?",
+        "en": "That won’t get us very far. Do you happen to have any potatoes left?",
+        "zh": "光靠这些可不太够。你那儿还有土豆吗？",
+        "gloss": [
+          "with that·用这个，对此",
+          "come·来",
+          "we·我们",
+          "not·不",
+          "far·远",
+          "have·有",
+          "you·你",
+          "by any chance·碰巧",
+          "still, another·还，再",
+          "potatoes·土豆"
+        ]
+      },
+      {
+        "t": 25.837,
+        "de": "Ja, einen ganzen Sack! Den hab ich letzte Woche im Angebot gekauft.",
+        "en": "Yes, a whole bag! I got them on sale last week.",
+        "zh": "有啊，一整袋呢！上周特价买的。",
+        "gloss": [
+          "yes / indeed·是、对",
+          "a·一个",
+          "whole·整个",
+          "sack·大袋",
+          "the·那个",
+          "have·有",
+          "I·我",
+          "last·上一个",
+          "week·周",
+          "in the·在…里",
+          "special offer·优惠",
+          "bought·买了"
+        ]
+      },
+      {
+        "t": 31.284,
+        "de": "Na also! Dann machen wir Bratkartoffeln mit Spiegelei.",
+        "en": "There we go! Let’s make fried potatoes with a fried egg on top.",
+        "zh": "这不就行了！咱们做香煎土豆配荷包蛋吧。",
+        "gloss": [
+          "hey·嘿",
+          "there you go·这不就行了",
+          "then·然后",
+          "do·做",
+          "we·我们",
+          "pan-fried potatoes·香煎土豆",
+          "with·跟、用",
+          "fried egg·煎蛋"
+        ]
+      },
+      {
+        "t": 35.716,
+        "de": "Gute Idee. Aber bei mir kleben die Kartoffeln immer an der Pfanne fest.",
+        "en": "Good idea. But my potatoes always stick to the pan.",
+        "zh": "好主意。可我煎土豆老是粘锅。",
+        "gloss": [
+          "good·好",
+          "idea·主意",
+          "but·可是",
+          "at·在…处",
+          "to me·向我",
+          "stick·粘住",
+          "the / they·这、他们",
+          "potatoes·土豆",
+          "always·总是",
+          "at·在…旁、在",
+          "the·这个",
+          "pan·平底锅",
+          "stuck, in festkleben·和 kleben 一起表示粘住"
+        ]
+      },
+      {
+        "t": 40.992,
+        "de": "Du musst sie einfach ein paar Minuten in Ruhe lassen.",
+        "en": "You just need to leave them alone for a few minutes.",
+        "zh": "你只要几分钟别动它们就行。",
+        "gloss": [
+          "you·你",
+          "have to·你得",
+          "she / they / you·她、他们、您",
+          "just·就",
+          "a·一",
+          "few·些",
+          "minutes·分钟",
+          "in, into·在……里，到……中",
+          "peace and quiet·清静",
+          "let, have something done·让，请人做"
+        ]
+      },
+      {
+        "t": 45.051,
+        "de": "Ach so, ich drehe sie wahrscheinlich zu früh um.",
+        "en": "Oh, I probably flip them too soon.",
+        "zh": "噢，我大概翻得太早了。",
+        "gloss": [
+          "oh·哎呀",
+          "like this·这样",
+          "I·我",
+          "turn·翻转",
+          "she / they / you·她、他们、您",
+          "probably·很可能",
+          "too·太",
+          "early·早",
+          "over, in umdrehen·与 drehe 连用表示翻面"
+        ]
+      },
+      {
+        "t": 48.757,
+        "de": "Genau. Ich bring noch einen Salat mit. Hast du Öl für die Soße?",
+        "en": "Exactly. I’ll bring a salad too. Do you have any oil for the dressing?",
+        "zh": "对。我再带个沙拉。你有油拌沙拉吗？",
+        "gloss": [
+          "exactly·正是",
+          "I·我",
+          "bring·带",
+          "still, another·还，再",
+          "a·一个",
+          "salad·沙拉",
+          "along, in mitbringen·与 bring 连用表示带来",
+          "have·有",
+          "you·你",
+          "oil·油",
+          "for·为了、给",
+          "the / they·这、他们",
+          "dressing·调味汁"
+        ]
+      },
+      {
+        "t": 54.765,
+        "de": "Klar, und jetzt weiß ich auch, was wir mit der Zitrone machen.",
+        "en": "Sure, and now I know what to do with the lemon, too.",
+        "zh": "有啊，这下我也知道怎么用那半个柠檬了。",
+        "gloss": [
+          "of course·当然",
+          "and·和、然后",
+          "now·现在",
+          "know·知道",
+          "I·我",
+          "also·也",
+          "what / something·什么、某物",
+          "we·我们",
+          "with·跟、用",
+          "the·这个",
+          "lemon·柠檬",
+          "do·做"
+        ]
+      },
+      {
+        "t": 59.628,
+        "de": "Passt es dir, wenn ich gegen sieben komme?",
+        "en": "Does it work for you if I come over around seven?",
+        "zh": "我七点左右过来，你方便吗？",
+        "gloss": [
+          "works·合适",
+          "it·它，形式主语",
+          "to you·给你",
+          "if·如果",
+          "I·我",
+          "around·大约",
+          "seven o’clock·七点",
+          "come·过来"
+        ]
+      },
+      {
+        "t": 63.03,
+        "de": "Ja, bis dahin hab ich die Kartoffeln schon geschält.",
+        "en": "Yes, I’ll have the potatoes peeled by then.",
+        "zh": "行，到时候我土豆都削好了。",
+        "gloss": [
+          "yes / indeed·是、对",
+          "until·直到",
+          "until then·到那时",
+          "have·有",
+          "I·我",
+          "the / they·这、他们",
+          "potatoes·土豆",
+          "already, indeed·已经，确实",
+          "peeled·削了皮"
+        ]
+      },
+      {
+        "t": 66.825,
+        "de": "Eine Frage noch. Wer macht hinterher den Abwasch?",
+        "en": "One more question. Who’s doing the dishes afterwards?",
+        "zh": "还得问一句，吃完谁洗碗？",
+        "gloss": [
+          "a·一个",
+          "question·问题",
+          "still, another·还，再",
+          "who·谁",
+          "do·做",
+          "afterwards·事后",
+          "the·那个",
+          "the dishes·洗碗"
+        ]
+      },
+      {
+        "t": 70.86,
+        "de": "Ich dachte, du wolltest die Pfanne in Ruhe lassen!",
+        "en": "I thought you wanted to leave the pan alone!",
+        "zh": "你刚才不是说别去动那口锅吗！",
+        "gloss": [
+          "I·我",
+          "thought·心想",
+          "you·你",
+          "wanted·你本来想",
+          "the / they·这、他们",
+          "pan·平底锅",
+          "in, into·在……里，到……中",
+          "peace and quiet·清静",
+          "let, have something done·让，请人做"
+        ]
+      },
+      {
+        "t": 74.45,
+        "de": "Und bei dir? Was könntest du heute kochen, ohne noch mal einkaufen zu gehen?",
+        "en": "How about you? What could you cook today without another trip to the store?",
+        "zh": "换成你呢？今天不出门买菜，你能做出什么来？",
+        "gloss": [
+          "and·和、然后",
+          "at·在…处",
+          "to you·给你",
+          "what / something·什么、某物",
+          "could·你能",
+          "you·你",
+          "today·今天",
+          "cook·做饭",
+          "without·没有，不用",
+          "still, another·还，再",
+          "once, just·一次，缓和语气",
+          "shop·买东西",
+          "to, too·到，太，用于不定式",
+          "go·走"
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "at": 0,
+        "mark": "hast du schon was vor",
+        "de": "Hast du schon was vor?",
+        "en": "Do you have plans yet?",
+        "zh": "你已经有安排了吗？",
+        "note": "约朋友前先问这句，接 heute Abend 或 am Wochenende 都行。"
+      },
+      {
+        "at": 2,
+        "mark": "Was gibt dein Kühlschrank noch her",
+        "de": "Was gibt … noch her?",
+        "en": "What can we still get out of …?",
+        "zh": "……还能凑出点什么？",
+        "note": "hergeben 在这里表示还能提供什么。也可以问 Was gibt unser Budget noch her?"
+      },
+      {
+        "at": 3,
+        "mark": "ich schau mal nach",
+        "de": "Ich schau mal nach.",
+        "en": "Let me check.",
+        "zh": "我去看看。",
+        "note": "要查冰箱、日历、车次时都能说。nach 跑到句尾。"
+      },
+      {
+        "at": 4,
+        "mark": "Damit kommen wir nicht weit",
+        "de": "Damit kommen wir nicht weit.",
+        "en": "That won’t get us very far.",
+        "zh": "光靠这个可不够。",
+        "note": "时间、钱或食材不够时，用 damit 指前面提到的东西。"
+      },
+      {
+        "at": 5,
+        "mark": "im Angebot",
+        "de": "im Angebot sein",
+        "en": "to be on special offer",
+        "zh": "正在打折",
+        "note": "问店员 Ist der Käse noch im Angebot?"
+      },
+      {
+        "at": 8,
+        "mark": "in Ruhe lassen",
+        "de": "etwas in Ruhe lassen",
+        "en": "to leave something alone",
+        "zh": "先别去动它",
+        "note": "也可以对人说 Lass mich kurz in Ruhe. 语气比较直接。"
+      },
+      {
+        "at": 12,
+        "mark": "Passt es dir, wenn",
+        "de": "Passt es dir, wenn …?",
+        "en": "Would it suit you if …?",
+        "zh": "……的话你方便吗？",
+        "note": "用 wenn 加上自己的提议，把动词放到从句末尾。"
+      },
+      {
+        "at": 13,
+        "mark": "bis dahin",
+        "de": "bis dahin",
+        "en": "by then",
+        "zh": "到那时",
+        "note": "回应约好的时间。Bis dahin bin ich fertig. 到时候我就忙完了。"
+      }
+    ]
+  },
+  {
+    "id": "fahrrad",
+    "title": "Ein Rad für den Alltag",
+    "zh": "买二手自行车，怎么试车和还价？",
+    "level": "B1",
+    "from": "Hör mal! · B1 原创对谈",
+    "narration": "./media/fahrrad.mp3",
+    "duration": 75.643,
+    "lines": [
+      {
+        "t": 0,
+        "de": "Auf dem Foto sah das Fahrrad viel kleiner aus.",
+        "en": "The bike looked much smaller in the photo.",
+        "zh": "照片上这辆自行车看着小多了。",
+        "gloss": [
+          "on, onto·在……上，往",
+          "the·这个",
+          "photo·照片",
+          "looked·看起来",
+          "that / the·那个",
+          "bicycle·自行车",
+          "much/many·很多",
+          "smaller·更小",
+          "look, in aussehen·和 sah 一起表示看起来"
+        ]
+      },
+      {
+        "t": 3.936,
+        "de": "Das liegt bestimmt am Sattel. Den kann ich noch ein Stück tiefer stellen.",
+        "en": "That’s probably the saddle. I can lower it a bit more.",
+        "zh": "估计是车座的缘故。我还能把它往下调一点。",
+        "gloss": [
+          "that / the·那个",
+          "is due to·原因在于",
+          "probably·多半",
+          "at the, on·在……时，在……上",
+          "saddle·车座",
+          "it, the saddle·指上文的车座",
+          "can·可以",
+          "I·我",
+          "still, another·还，再",
+          "a·一",
+          "piece, bit·一块，一点",
+          "lower·更低",
+          "adjust·调节"
+        ]
+      },
+      {
+        "t": 8.923,
+        "de": "Das wäre nett. Darf ich mal eine Runde um den Block fahren?",
+        "en": "That would be great. May I ride around the block?",
+        "zh": "那太好了。我能骑着绕街区试一圈吗？",
+        "gloss": [
+          "that / the·那个",
+          "would have·本来会",
+          "nice·好，友善的",
+          "may·可以",
+          "I·我",
+          "once, just·一次，缓和语气",
+          "a·一个",
+          "lap·一圈",
+          "around, at·围绕，在……时",
+          "the·那个",
+          "block·街区",
+          "ride, drive·骑车，开车"
+        ]
+      },
+      {
+        "t": 13.923,
+        "de": "Klar. Wenn Sie rechts abbiegen, kommen Sie direkt zum Park.",
+        "en": "Sure. If you turn right, you’ll get straight to the park.",
+        "zh": "当然。您右转就到公园了。",
+        "gloss": [
+          "of course·当然",
+          "if·如果",
+          "you (formal)·您",
+          "right·向右",
+          "turn·转弯",
+          "come·来",
+          "you (formal)·您",
+          "straight·直接",
+          "to the·到、为了",
+          "park·公园"
+        ]
+      },
+      {
+        "t": 18.183,
+        "de": "So, da bin ich wieder. Jetzt passt die Höhe perfekt.",
+        "en": "Here I am again. The height is perfect now.",
+        "zh": "好，我回来了。现在高度正好。",
+        "gloss": [
+          "like this·这样",
+          "there·那儿",
+          "am, have·是，亦用于完成时",
+          "I·我",
+          "again·又",
+          "now·现在",
+          "works·合适",
+          "the / they·这、他们",
+          "height·高度",
+          "perfectly·刚好"
+        ]
+      },
+      {
+        "t": 22.576,
+        "de": "Mir ist nur aufgefallen, dass die Bremse hinten ziemlich laut ist.",
+        "en": "I just noticed that the rear brake is pretty noisy.",
+        "zh": "就是我注意到后刹车的声音挺大的。",
+        "gloss": [
+          "to me·向我",
+          "is·是，处于",
+          "only·只",
+          "noticed·注意到",
+          "that·引出下文",
+          "the / they·这、他们",
+          "brake·刹车",
+          "at the back·后面",
+          "quite·相当",
+          "loud·响亮",
+          "is·是，处于"
+        ]
+      },
+      {
+        "t": 27.445,
+        "de": "Stimmt, vor allem wenn es nass ist. Ich würde sie mal prüfen lassen.",
+        "en": "True, especially when it’s wet. I’d have it checked.",
+        "zh": "是的，尤其是下雨的时候。要是我就找人检查一下。",
+        "gloss": [
+          "true·没错",
+          "before, in front of·在……之前，在……前面",
+          "all, in vor allem·尤其，见 vor allem",
+          "if·如果",
+          "it·它，形式主语",
+          "wet·潮湿的",
+          "is·是，处于",
+          "I·我",
+          "would·会",
+          "it, the brake·指后刹车",
+          "once, just·一次，缓和语气",
+          "check·检查",
+          "let, have something done·让，请人做"
+        ]
+      },
+      {
+        "t": 32.574,
+        "de": "Und wie lange haben Sie das Rad schon?",
+        "en": "And how long have you had the bike?",
+        "zh": "那您这辆车买多久了？",
+        "gloss": [
+          "and·和、然后",
+          "how·怎么样",
+          "long·长时间",
+          "have·有",
+          "you (formal)·您",
+          "that / the·那个",
+          "bike·自行车",
+          "already, indeed·已经，确实"
+        ]
+      },
+      {
+        "t": 35.825,
+        "de": "Seit drei Jahren. Seit meinem Umzug gehe ich zu Fuß zur Arbeit.",
+        "en": "Three years. Since I moved, I’ve been walking to work.",
+        "zh": "三年了。我搬家之后就走路上班了。",
+        "gloss": [
+          "since·自从",
+          "three·三",
+          "years·年",
+          "since·自从",
+          "my·我的",
+          "move·搬家",
+          "go·去",
+          "I·我",
+          "to, too·到，太，用于不定式",
+          "foot·脚，zu Fuß 表示步行",
+          "to the·到，去",
+          "work·工作"
+        ]
+      },
+      {
+        "t": 41.021,
+        "de": "Seitdem steht es eigentlich nur noch im Keller.",
+        "en": "It’s basically just been sitting in the basement ever since.",
+        "zh": "从那以后它基本上就一直放在地下室。",
+        "gloss": [
+          "since then·自那以后",
+          "sits unused·闲置着",
+          "it·它，形式主语",
+          "actually·其实",
+          "only·只",
+          "still, another·还，再",
+          "in the·在…里",
+          "basement·地下室"
+        ]
+      },
+      {
+        "t": 44.261,
+        "de": "Sie wollten hundertzwanzig Euro dafür haben, oder?",
+        "en": "You were asking a hundred and twenty euros for it, right?",
+        "zh": "您开价是一百二十欧，对吧？",
+        "gloss": [
+          "you (formal)·您",
+          "wanted·想要",
+          "one hundred and twenty·一百二十",
+          "euros·欧元",
+          "for it·为此",
+          "have·有",
+          "or·或者"
+        ]
+      },
+      {
+        "t": 48.29,
+        "de": "Genau. Das Schloss ist übrigens auch dabei.",
+        "en": "That’s right. The lock is included too, by the way.",
+        "zh": "对了，车锁也算在里面。",
+        "gloss": [
+          "exactly·正是",
+          "that / the·那个",
+          "lock·锁",
+          "is·是，处于",
+          "by the way·顺便说一句",
+          "also·也",
+          "included·包含在内"
+        ]
+      },
+      {
+        "t": 52.04,
+        "de": "Könnten Sie mir beim Preis noch ein bisschen entgegenkommen?",
+        "en": "Could you come down a little on the price?",
+        "zh": "价格上您能再让一点吗？",
+        "gloss": [
+          "could·可以",
+          "you (formal)·您",
+          "to me·向我",
+          "at·在…处",
+          "price·价格",
+          "still, another·还，再",
+          "a·一",
+          "little·点",
+          "make a concession·让步"
+        ]
+      },
+      {
+        "t": 55.899,
+        "de": "Ich müsste ja noch Geld für die Reparatur einplanen.",
+        "en": "I’d still have to budget for the repair.",
+        "zh": "毕竟我还得留点钱修车。",
+        "gloss": [
+          "I·我",
+          "would have to·得要",
+          "yes / indeed·是、对",
+          "still, another·还，再",
+          "money·钱",
+          "for·为了、给",
+          "the / they·这、他们",
+          "repair·修理",
+          "allow for·预留"
+        ]
+      },
+      {
+        "t": 59.625,
+        "de": "Wie wäre es mit hundert Euro? Dann hätten Sie noch etwas für die Werkstatt übrig.",
+        "en": "How about a hundred euros? That would leave you a bit for the bike shop.",
+        "zh": "一百欧怎么样？这样您还能剩点钱去修车。",
+        "gloss": [
+          "how·怎么样",
+          "would have·本来会",
+          "it·它，形式主语",
+          "with·跟、用",
+          "one hundred·一百",
+          "euros·欧元",
+          "then·然后",
+          "would have·会有",
+          "you (formal)·您",
+          "still, another·还，再",
+          "something, a bit·某事，一点",
+          "for·为了、给",
+          "the / they·这、他们",
+          "repair shop·修理店",
+          "left over·剩下"
+        ]
+      },
+      {
+        "t": 65.428,
+        "de": "Einverstanden. Dann schiebe ich das Rad gleich zur Werkstatt nebenan.",
+        "en": "Deal. I’ll walk the bike straight over to the repair shop next door.",
+        "zh": "成交。那我就把车推到旁边的修车铺去。",
+        "gloss": [
+          "in agreement·同意",
+          "then·然后",
+          "push·推着",
+          "I·我",
+          "that / the·那个",
+          "bike·自行车",
+          "soon·马上",
+          "to the·到，去",
+          "repair shop·修理店",
+          "next door·隔壁"
+        ]
+      },
+      {
+        "t": 70.818,
+        "de": "Und du? Was würdest du vor dem Kauf unbedingt ausprobieren?",
+        "en": "And you? What would you make sure to try before buying it?",
+        "zh": "换成你，买之前一定会试试什么？",
+        "gloss": [
+          "and·和、然后",
+          "you·你",
+          "what / something·什么、某物",
+          "would·会",
+          "you·你",
+          "before, in front of·在……之前，在……前面",
+          "the·这个",
+          "purchase·购买",
+          "definitely·一定要",
+          "try out·试用"
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "at": 1,
+        "mark": "Das liegt bestimmt am",
+        "de": "Das liegt bestimmt an …",
+        "en": "It’s probably due to …",
+        "zh": "多半是因为……",
+        "note": "解释原因时，am 是 an dem 的缩写。Das liegt am Wetter."
+      },
+      {
+        "at": 2,
+        "mark": "eine Runde um den Block fahren",
+        "de": "eine Runde um den Block fahren",
+        "en": "to take a ride around the block",
+        "zh": "骑车或开车绕街区一圈",
+        "note": "散步则说 eine Runde um den Block gehen。"
+      },
+      {
+        "at": 5,
+        "mark": "Mir ist nur aufgefallen, dass",
+        "de": "Mir ist aufgefallen, dass …",
+        "en": "I’ve noticed that …",
+        "zh": "我注意到……",
+        "note": "当面指出问题，加个 nur 会柔和些。"
+      },
+      {
+        "at": 6,
+        "mark": "prüfen lassen",
+        "de": "etwas prüfen lassen",
+        "en": "to have something checked",
+        "zh": "让人检查某样东西",
+        "note": "Ich lasse die Bremsen prüfen. 我让人检查一下刹车。"
+      },
+      {
+        "at": 11,
+        "mark": "ist übrigens auch dabei",
+        "de": "Das ist auch dabei.",
+        "en": "That’s included too.",
+        "zh": "这个也包括在内。",
+        "note": "买二手物品可以反过来问 Ist das Ladegerät auch dabei?"
+      },
+      {
+        "at": 12,
+        "mark": "beim Preis noch ein bisschen entgegenkommen",
+        "de": "jemandem beim Preis entgegenkommen",
+        "en": "to come down on the price for someone",
+        "zh": "在价格上给人让一步",
+        "note": "礼貌还价时，先问能否便宜一些，再解释理由。"
+      },
+      {
+        "at": 13,
+        "mark": "Geld für die Reparatur einplanen",
+        "de": "Geld für etwas einplanen",
+        "en": "to budget for something",
+        "zh": "为某事预留一笔钱",
+        "note": "也可以说 Zeit für die Fahrt einplanen，预留路上的时间。"
+      },
+      {
+        "at": 15,
+        "mark": "Einverstanden",
+        "de": "Einverstanden.",
+        "en": "Agreed.",
+        "zh": "说定了。",
+        "note": "听到合适的提议可以直接回答 Einverstanden!"
+      }
+    ]
+  },
+  {
+    "id": "chor",
+    "title": "Die erste Probe",
+    "zh": "第一次独自去合唱团",
+    "level": "B1",
+    "from": "Hör mal! · B1 原创对谈",
+    "narration": "./media/chor.mp3",
+    "duration": 71.13,
+    "lines": [
+      {
+        "t": 0,
+        "de": "Letzten Mittwoch stand ich zehn Minuten vor einer Tür und habe mich nicht getraut, sie aufzumachen.",
+        "en": "Last Wednesday I stood in front of a door for ten minutes, too nervous to open it.",
+        "zh": "上周三，我在一扇门外站了十分钟，愣是没敢推门。",
+        "gloss": [
+          "last·上一个，最后的",
+          "Wednesday·星期三",
+          "stood, was written·站着，写着",
+          "I·我",
+          "ten·十",
+          "minutes·分钟",
+          "before, in front of·在……之前，在……前面",
+          "a·一位",
+          "door·门",
+          "and·和、然后",
+          "have·有",
+          "me, myself·我，我自己",
+          "not·不",
+          "dared·敢",
+          "she / they / you·她、他们、您",
+          "to open·打开"
+        ]
+      },
+      {
+        "t": 6.421,
+        "de": "Hinter der Tür hat ein Chor gesungen. Und ich wollte eigentlich mitsingen.",
+        "en": "A choir was singing behind the door. I’d gone there to sing along.",
+        "zh": "门后有个合唱团在唱歌。我本来就是去跟他们一起唱的。",
+        "gloss": [
+          "behind·在…后面",
+          "the·这个",
+          "door·门",
+          "has·有",
+          "a·一",
+          "choir·合唱团",
+          "sung·唱歌",
+          "and·和、然后",
+          "I·我",
+          "wanted·想",
+          "actually·其实",
+          "sing along·跟着唱"
+        ]
+      },
+      {
+        "t": 11.352,
+        "de": "Auf der Webseite stand, dass man einfach vorbeikommen kann.",
+        "en": "The website said you could just drop in.",
+        "zh": "网站上写着，可以直接来。",
+        "gloss": [
+          "on, onto·在……上，往",
+          "the·这个",
+          "website·网站",
+          "it said·上面写着",
+          "that·引出下文",
+          "one·人们",
+          "just·就",
+          "drop by·顺便来",
+          "can·可以"
+        ]
+      },
+      {
+        "t": 15.391,
+        "de": "Aber was, wenn ich der Einzige bin, der keine Noten lesen kann?",
+        "en": "But what if I’m the only one who can’t read music?",
+        "zh": "可要是只有我一个人不会看谱呢？",
+        "gloss": [
+          "but·可是",
+          "what / something·什么、某物",
+          "if·如果",
+          "I·我",
+          "the·这个",
+          "only one·唯一的人",
+          "am, have·是，亦用于完成时",
+          "the·这个",
+          "no·没有",
+          "musical notes·乐谱，音符",
+          "read·读",
+          "can·可以"
+        ]
+      },
+      {
+        "t": 20.093,
+        "de": "Ich wollte gerade wieder gehen, da ging die Tür auf.",
+        "en": "I was just about to leave when the door opened.",
+        "zh": "我正想转身离开，门却开了。",
+        "gloss": [
+          "I·我",
+          "wanted·想",
+          "just·正在、刚刚",
+          "again·又",
+          "go·走",
+          "there·那儿",
+          "opened, in aufgehen·和 auf 一起表示打开",
+          "the / they·这、他们",
+          "door·门",
+          "open, in aufgehen·开了"
+        ]
+      },
+      {
+        "t": 23.775,
+        "de": "Suchst du den Chor? Komm rein, wir machen gerade Pause.",
+        "en": "Are you looking for the choir? Come in, we’re just taking a break.",
+        "zh": "你是来找合唱团的吗？进来吧，我们刚好在休息。",
+        "gloss": [
+          "look for·寻找",
+          "you·你",
+          "the·那个",
+          "choir·合唱团",
+          "come·来",
+          "in, inside·进来",
+          "we·我们",
+          "do·做",
+          "just·正在、刚刚",
+          "break·休息"
+        ]
+      },
+      {
+        "t": 28.528,
+        "de": "Ich bin zum ersten Mal hier. Muss ich allein etwas vorsingen?",
+        "en": "It’s my first time here. Do I have to sing something on my own for you?",
+        "zh": "我第一次来。得先一个人试唱一段吗？",
+        "gloss": [
+          "I·我",
+          "am, have·是，亦用于完成时",
+          "to the·到、为了",
+          "first·第一",
+          "once, just·一次，缓和语气",
+          "here·这里",
+          "have to·得、必须",
+          "I·我",
+          "alone·单独",
+          "something, a bit·某事，一点",
+          "sing for someone·试唱"
+        ]
+      },
+      {
+        "t": 32.964,
+        "de": "Nein, keine Sorge. Stell dich einfach neben mich und hör erst mal zu.",
+        "en": "No, don’t worry. Just stand next to me and listen for a bit.",
+        "zh": "不用，别担心。站到我旁边，先听一会儿就好。",
+        "gloss": [
+          "no·不",
+          "no·没有",
+          "worry·担心",
+          "stand·站到",
+          "you, yourself·你，你自己",
+          "just·就",
+          "next to·在…旁边",
+          "me, myself·我，我自己",
+          "and·和、然后",
+          "listen·听",
+          "only·才",
+          "once, just·一次，缓和语气",
+          "listen, in zuhören·与 hör 连用表示倾听"
+        ]
+      },
+      {
+        "t": 38.376,
+        "de": "Beim ersten Lied habe ich nur so getan, als würde ich singen.",
+        "en": "During the first song I just pretended to sing.",
+        "zh": "第一首歌我只是张了张嘴，假装自己在唱。",
+        "gloss": [
+          "at·在…处",
+          "first·第一",
+          "song·歌曲",
+          "have·有",
+          "I·我",
+          "only·只",
+          "like this·这样",
+          "pretended, in so tun·与 so 连用表示假装",
+          "as if·好像",
+          "would·会",
+          "I·我",
+          "sing·唱歌"
+        ]
+      },
+      {
+        "t": 42.451,
+        "de": "Beim zweiten kannte ich wenigstens den Text.",
+        "en": "At least I knew the words to the second one.",
+        "zh": "第二首我好歹知道歌词。",
+        "gloss": [
+          "at·在…处",
+          "second song·第二首歌",
+          "knew·熟悉",
+          "I·我",
+          "at least·至少",
+          "the·那个",
+          "lyrics·歌词"
+        ]
+      },
+      {
+        "t": 45.37,
+        "de": "Und beim dritten habe ich so laut gesungen, dass die Frau neben mir lachen musste.",
+        "en": "By the third, I was singing so loudly that the woman next to me had to laugh.",
+        "zh": "到了第三首，我唱得太响，旁边那位女士都忍不住笑了。",
+        "gloss": [
+          "and·和、然后",
+          "at·在…处",
+          "third·第三个",
+          "have·有",
+          "I·我",
+          "like this·这样",
+          "loud·响亮",
+          "sung·唱了",
+          "that·引出下文",
+          "the / they·这、他们",
+          "woman·女士",
+          "next to·在…旁边",
+          "to me·向我",
+          "laugh·笑",
+          "had to·不得不"
+        ]
+      },
+      {
+        "t": 51.081,
+        "de": "Du, das Lied ist schon vorbei.",
+        "en": "Hey, the song’s already over.",
+        "zh": "哎，歌已经唱完啦。",
+        "gloss": [
+          "hey·提醒对方注意",
+          "that / the·那个",
+          "song·歌曲",
+          "is·是，处于",
+          "already, indeed·已经，确实",
+          "over·结束了"
+        ]
+      },
+      {
+        "t": 53.485,
+        "de": "Nach der Probe sind wir noch zusammen etwas trinken gegangen.",
+        "en": "After rehearsal we all went out for a drink.",
+        "zh": "排练完大家还一起去喝了点东西。",
+        "gloss": [
+          "to/after·去、之后",
+          "the·这个",
+          "rehearsal·排练",
+          "are·是",
+          "we·我们",
+          "still, another·还，再",
+          "together·一起",
+          "something, a bit·某事，一点",
+          "drink·喝",
+          "went·去了"
+        ]
+      },
+      {
+        "t": 57.603,
+        "de": "Da hat sie mir erzählt, dass sie selbst erst seit zwei Wochen dabei ist.",
+        "en": "That’s when she told me she’d only been in the choir for two weeks herself.",
+        "zh": "这时她才告诉我，她自己也才加入两周。",
+        "gloss": [
+          "there·那儿",
+          "has·有",
+          "she·她",
+          "to me·向我",
+          "told·讲过",
+          "that·引出下文",
+          "she·她",
+          "oneself·自己",
+          "only·才",
+          "since·自从",
+          "two·两",
+          "weeks·星期",
+          "a member·参与其中",
+          "is·是，处于"
+        ]
+      },
+      {
+        "t": 62.571,
+        "de": "Und Noten lesen kann sie übrigens auch nicht.",
+        "en": "And by the way, she can’t read music either.",
+        "zh": "对了，她也不会看谱。",
+        "gloss": [
+          "and·和、然后",
+          "musical notes·乐谱，音符",
+          "read·读",
+          "can·可以",
+          "she·她",
+          "by the way·顺便说一句",
+          "also·也",
+          "not·不"
+        ]
+      },
+      {
+        "t": 65.813,
+        "de": "Wann hast du zuletzt etwas zum ersten Mal gemacht? Wie war das für dich?",
+        "en": "When was the last time you tried something new? What was it like for you?",
+        "zh": "你最近一次尝试新事物是什么时候？当时感觉怎么样？",
+        "gloss": [
+          "when·什么时候",
+          "have·有",
+          "you·你",
+          "last, most recently·上一次",
+          "something, a bit·某事，一点",
+          "to the·到、为了",
+          "first·第一",
+          "once, just·一次，缓和语气",
+          "done·做过",
+          "how·怎么样",
+          "was·是，当时处于",
+          "that / the·那个",
+          "for·为了、给",
+          "you, yourself·你，你自己"
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "at": 0,
+        "mark": "habe mich nicht getraut",
+        "de": "Ich hab mich nicht getraut.",
+        "en": "I didn’t dare.",
+        "zh": "我没敢。",
+        "note": "可以接具体的动作，如 Ich hab mich nicht getraut, nachzufragen."
+      },
+      {
+        "at": 2,
+        "mark": "einfach vorbeikommen",
+        "de": "einfach vorbeikommen",
+        "en": "to just drop by",
+        "zh": "直接过来就行",
+        "note": "邀请别人时可以说 Komm einfach vorbei!"
+      },
+      {
+        "at": 3,
+        "mark": "Aber was, wenn",
+        "de": "Aber was, wenn …?",
+        "en": "But what if …?",
+        "zh": "可要是……怎么办？",
+        "note": "说出自己担心的可能性。Was, wenn ich zu spät komme?"
+      },
+      {
+        "at": 4,
+        "mark": "Ich wollte gerade wieder gehen, da",
+        "de": "Ich wollte gerade …, da …",
+        "en": "I was just about to … when …",
+        "zh": "我正要……，这时……",
+        "note": "讲刚要做某事却被打断时很实用。"
+      },
+      {
+        "at": 7,
+        "mark": "hör erst mal zu",
+        "de": "Hör erst mal zu.",
+        "en": "Just listen for now.",
+        "zh": "先听一听。",
+        "note": "erst mal 暗示不用急着采取下一步行动。"
+      },
+      {
+        "at": 8,
+        "mark": "nur so getan, als würde ich",
+        "de": "so tun, als würde man …",
+        "en": "to act as if one were …",
+        "zh": "假装在……",
+        "note": "Ich habe so getan, als würde ich schlafen. 我假装在睡觉。"
+      },
+      {
+        "at": 13,
+        "mark": "erst seit zwei Wochen dabei",
+        "de": "erst seit … dabei sein",
+        "en": "to have only been part of it for …",
+        "zh": "才加入……时间",
+        "note": "加入社团或团队时可以说 Ich bin erst seit gestern dabei."
+      },
+      {
+        "at": 15,
+        "mark": "Wann hast du zuletzt",
+        "de": "Wann hast du zuletzt …?",
+        "en": "When did you last …?",
+        "zh": "你上次……是什么时候？",
+        "note": "聊天时接一个具体动作，比如 Wann hast du zuletzt getanzt?"
+      }
+    ]
+  },
+  {
+    "id": "feierabend",
+    "title": "Nur ganz kurz?",
+    "zh": "下班后的工作消息，到底回不回？",
+    "level": "B2",
+    "from": "Hör mal! · B2 原创对谈",
+    "narration": "./media/feierabend.mp3",
+    "duration": 77.517,
+    "lines": [
+      {
+        "t": 0,
+        "de": "Gestern Abend, kurz vor zehn, kam eine Nachricht von meinem Chef.",
+        "en": "Last night, just before ten, I got a message from my boss.",
+        "zh": "昨天晚上快十点时，老板给我发了条消息。",
+        "gloss": [
+          "yesterday·昨天",
+          "evening·晚上",
+          "briefly·短暂地",
+          "before, in front of·在……之前，在……前面",
+          "ten o’clock·十点",
+          "came·来了",
+          "a·一个",
+          "message·消息",
+          "of / from·的、从",
+          "my·我的",
+          "boss·老板"
+        ]
+      },
+      {
+        "t": 4.96,
+        "de": "Hast du mal ganz kurz Zeit? Mehr stand da nicht.",
+        "en": "“Got a second?” That was all it said.",
+        "zh": "“能占用你一点时间吗？”就这么一句。",
+        "gloss": [
+          "have·有",
+          "you·你",
+          "once, just·一次，缓和语气",
+          "quite, very·很，完全",
+          "briefly·短暂地",
+          "time·时间",
+          "more·更多",
+          "was written·写着",
+          "there·那儿",
+          "not·不"
+        ]
+      },
+      {
+        "t": 8.571,
+        "de": "Lass mich raten. Du hast sofort geantwortet.",
+        "en": "Let me guess. You replied straight away.",
+        "zh": "让我猜猜，你马上就回了。",
+        "gloss": [
+          "let·让",
+          "me, myself·我，我自己",
+          "guess·猜",
+          "you·你",
+          "have·有",
+          "immediately·马上",
+          "replied·回复过"
+        ]
+      },
+      {
+        "t": 11.588,
+        "de": "Schlimmer. Ich hab eine halbe Stunde überlegt, ob ich antworten soll.",
+        "en": "Worse. I spent half an hour wondering whether to reply.",
+        "zh": "更糟。我花了半个小时纠结到底要不要回。",
+        "gloss": [
+          "worse·更糟",
+          "I·我",
+          "have·有",
+          "a·一个",
+          "half·半",
+          "hour·小时",
+          "considered·考虑过",
+          "whether·是否",
+          "I·我",
+          "reply·回复",
+          "shall·要不要"
+        ]
+      },
+      {
+        "t": 16.057,
+        "de": "Dabei hättest du in der Zeit wahrscheinlich längst klären können, worum es ging.",
+        "en": "In that time you could probably have found out what he wanted long before.",
+        "zh": "有那工夫，你大概早就弄清楚他找你干什么了。",
+        "gloss": [
+          "and yet·然而",
+          "would have·你会有",
+          "you·你",
+          "in, into·在……里，到……中",
+          "the·这个",
+          "time·时间",
+          "probably·很可能",
+          "long since·早就",
+          "clarify·弄清楚",
+          "can·能够",
+          "what … about·关于什么",
+          "it·它，形式主语",
+          "was about·涉及"
+        ]
+      },
+      {
+        "t": 20.763,
+        "de": "Genau das ist ja der Punkt. Sobald ich antworte, bin ich gedanklich wieder bei der Arbeit.",
+        "en": "That’s exactly the point. As soon as I reply, my mind is back at work.",
+        "zh": "问题就出在这儿。我一回复，脑子就又回到工作上了。",
+        "gloss": [
+          "exactly·正是",
+          "that / the·那个",
+          "is·是，处于",
+          "yes / indeed·是、对",
+          "the·这个",
+          "point·关键",
+          "as soon as·一……就……",
+          "I·我",
+          "reply·回答",
+          "am, have·是，亦用于完成时",
+          "I·我",
+          "mentally·在脑海里",
+          "again·又",
+          "at·在…处",
+          "the·这个",
+          "work·工作"
+        ]
+      },
+      {
+        "t": 26.347,
+        "de": "Andererseits verschicke ich selbst manchmal abends Nachrichten, wenn mir gerade etwas einfällt.",
+        "en": "On the other hand, I sometimes send messages in the evening when something occurs to me.",
+        "zh": "可我自己有时晚上突然想到什么，也会顺手发个消息。",
+        "gloss": [
+          "on the other hand·另一方面",
+          "send·发送",
+          "I·我",
+          "oneself·自己",
+          "sometimes·有时",
+          "in the evening·晚上",
+          "messages·消息",
+          "if·如果",
+          "to me·向我",
+          "just·正在、刚刚",
+          "something, a bit·某事，一点",
+          "comes to mind·突然想到"
+        ]
+      },
+      {
+        "t": 31.68,
+        "de": "Ich gehe aber nicht davon aus, dass jemand sofort reagiert.",
+        "en": "I don’t expect anyone to reply immediately, though.",
+        "zh": "不过我没指望别人马上回复。",
+        "gloss": [
+          "I·我",
+          "assume, in davon ausgehen·与 davon 和 aus 连用表示预期",
+          "but·可是",
+          "not·不",
+          "of it·其中",
+          "assume, in ausgehen·表示预期",
+          "that·引出下文",
+          "someone·有人",
+          "immediately·马上",
+          "responds·回应"
+        ]
+      },
+      {
+        "t": 35.153,
+        "de": "Mag sein. Aber woher soll ich wissen, wie dringend es ist, wenn du das nicht dazuschreibst?",
+        "en": "Maybe. But how am I supposed to know how urgent it is if you don’t say so?",
+        "zh": "也许吧。可你要是不写明，我怎么知道事情有多急？",
+        "gloss": [
+          "may·可能",
+          "be / his·是、他的",
+          "but·可是",
+          "how, from where·怎么，从哪儿",
+          "shall·要不要",
+          "I·我",
+          "know·知道",
+          "how·怎么样",
+          "urgent·紧急",
+          "it·它，形式主语",
+          "is·是，处于",
+          "if·如果",
+          "you·你",
+          "that / the·那个",
+          "not·不",
+          "add in writing·补充写明"
+        ]
+      },
+      {
+        "t": 40.873,
+        "de": "Stimmt. Ich könnte die Nachricht abends schreiben und erst am nächsten Morgen abschicken.",
+        "en": "True. I could write the message in the evening and send it the next morning.",
+        "zh": "也是。我可以晚上写好，第二天早上再发。",
+        "gloss": [
+          "true·没错",
+          "I·我",
+          "could·可以",
+          "the / they·这、他们",
+          "message·消息",
+          "in the evening·晚上",
+          "write·写",
+          "and·和、然后",
+          "only·才",
+          "at the, on·在……时，在……上",
+          "next·下一个",
+          "tomorrow / morning·明天、早上",
+          "send off·发送"
+        ]
+      },
+      {
+        "t": 46.327,
+        "de": "Bei uns hat eine Kollegin vorgeschlagen, dass wir nach Feierabend nur in Notfällen anrufen.",
+        "en": "A colleague suggested that after work we only call in emergencies.",
+        "zh": "我们有位同事提议，下班后只有遇到紧急情况才打电话。",
+        "gloss": [
+          "at·在…处",
+          "us, ourselves·我们，我们自己",
+          "has·有",
+          "a·一个",
+          "colleague·女同事",
+          "suggested·提议",
+          "that·引出下文",
+          "we·我们",
+          "to/after·去、之后",
+          "end of the working day·下班",
+          "only·只",
+          "in, into·在……里，到……中",
+          "emergencies·紧急情况",
+          "call·打电话"
+        ]
+      },
+      {
+        "t": 51.723,
+        "de": "Alles, was im Chat landet, kann bis zum nächsten Arbeitstag warten.",
+        "en": "Anything posted in the chat can wait until the next working day.",
+        "zh": "发在聊天群里的事，都可以等到下个工作日再处理。",
+        "gloss": [
+          "everything·一切",
+          "that, what·引出修饰 alles 的内容",
+          "in the·在…里",
+          "chat·聊天群",
+          "ends up·落到，出现在",
+          "can·可以",
+          "until·直到",
+          "to the·到、为了",
+          "next·下一个",
+          "working day·工作日",
+          "wait·等"
+        ]
+      },
+      {
+        "t": 56.196,
+        "de": "Und was hält dein Chef davon?",
+        "en": "And what does your boss think of that?",
+        "zh": "那你老板怎么看？",
+        "gloss": [
+          "and·和、然后",
+          "what / something·什么、某物",
+          "thinks of·看待",
+          "your·你的",
+          "boss·老板",
+          "of it·其中"
+        ]
+      },
+      {
+        "t": 58.216,
+        "de": "Er war sofort dafür. Er hatte nämlich gar nicht damit gerechnet, dass ich noch wach bin.",
+        "en": "He was all for it. He hadn’t even expected me to be awake.",
+        "zh": "他立刻就同意了。他压根没想到我那时候还醒着。",
+        "gloss": [
+          "he·他",
+          "was·是，当时处于",
+          "immediately·马上",
+          "in favor·赞成",
+          "he·他",
+          "had·曾经有",
+          "you see·因为、其实",
+          "at all·完全",
+          "not·不",
+          "with that·用这个，对此",
+          "expected·料到",
+          "that·引出下文",
+          "I·我",
+          "still, another·还，再",
+          "awake·醒着",
+          "am, have·是，亦用于完成时"
+        ]
+      },
+      {
+        "t": 63.864,
+        "de": "Jetzt bin ich aber neugierig. Was wollte er denn eigentlich?",
+        "en": "Now I’m curious. What did he actually want?",
+        "zh": "这下我可好奇了。他到底找你干嘛？",
+        "gloss": [
+          "now·现在",
+          "am, have·是，亦用于完成时",
+          "I·我",
+          "but·可是",
+          "curious·好奇",
+          "what / something·什么、某物",
+          "wanted·想",
+          "he·他",
+          "then·语气词、那么",
+          "actually·其实"
+        ]
+      },
+      {
+        "t": 67.225,
+        "de": "Er wollte wissen, ob ich ihm am Freitag meine Bohrmaschine leihen kann.",
+        "en": "He wanted to know if he could borrow my drill on Friday.",
+        "zh": "他想问我周五能不能把电钻借给他。",
+        "gloss": [
+          "he·他",
+          "wanted·想",
+          "know·知道",
+          "whether·是否",
+          "I·我",
+          "him·他，给他",
+          "at the, on·在……时，在……上",
+          "Friday·周五",
+          "my·我的",
+          "power drill·电钻",
+          "lend·借给",
+          "can·可以"
+        ]
+      },
+      {
+        "t": 71.955,
+        "de": "Welche Regel würdest du in deinem Team vorschlagen? Und wann würdest du eine Ausnahme machen?",
+        "en": "What rule would you suggest for your team? And when would you make an exception?",
+        "zh": "你会给自己的团队提议什么规则？什么情况下你会破例？",
+        "gloss": [
+          "which·哪些",
+          "rule·规则",
+          "would·会",
+          "you·你",
+          "in, into·在……里，到……中",
+          "your·你的",
+          "team·团队",
+          "suggest·建议",
+          "and·和、然后",
+          "when·什么时候",
+          "would·会",
+          "you·你",
+          "a·一个",
+          "exception·例外",
+          "do·做"
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "at": 2,
+        "mark": "Lass mich raten",
+        "de": "Lass mich raten.",
+        "en": "Let me guess.",
+        "zh": "让我猜猜。",
+        "note": "适合接朋友的话，试着猜故事接下来怎么发展。"
+      },
+      {
+        "at": 4,
+        "mark": "Dabei hättest du",
+        "de": "Dabei hättest du … können.",
+        "en": "And yet you could have …",
+        "zh": "可你当时明明可以……",
+        "note": "回顾已经错过的选择。Dabei hättest du mich fragen können."
+      },
+      {
+        "at": 5,
+        "mark": "Genau das ist ja der Punkt",
+        "de": "Genau das ist ja der Punkt.",
+        "en": "That’s exactly the point.",
+        "zh": "问题恰恰就在这里。",
+        "note": "对方说出了你真正想讨论的矛盾时，用这句把话接回来。"
+      },
+      {
+        "at": 6,
+        "mark": "Andererseits",
+        "de": "Andererseits …",
+        "en": "On the other hand …",
+        "zh": "从另一个角度看……",
+        "note": "换个立场看问题，也常和 einerseits 搭配。"
+      },
+      {
+        "at": 7,
+        "mark": "Ich gehe aber nicht davon aus, dass",
+        "de": "Ich gehe davon aus, dass …",
+        "en": "I assume that …",
+        "zh": "我想当然地以为……",
+        "note": "否定时把 nicht 放在 davon 前，表示并没有这样的预期。"
+      },
+      {
+        "at": 8,
+        "mark": "Mag sein",
+        "de": "Mag sein, aber …",
+        "en": "That may be so, but …",
+        "zh": "也许吧，不过……",
+        "note": "先承认对方有道理，再说明顾虑。"
+      },
+      {
+        "at": 12,
+        "mark": "was hält dein Chef davon",
+        "de": "Was hältst du davon?",
+        "en": "What do you think of it?",
+        "zh": "你怎么看？",
+        "note": "问一个人对刚才提议的看法，davon 指代提议。"
+      },
+      {
+        "at": 16,
+        "mark": "eine Ausnahme machen",
+        "de": "eine Ausnahme machen",
+        "en": "to make an exception",
+        "zh": "破例",
+        "note": "遇到特殊情况可以问 Könnten wir diesmal eine Ausnahme machen?"
+      }
+    ]
+  },
+  {
+    "id": "wohnung",
+    "title": "Ein Zimmer zu viel?",
+    "zh": "合租房里空出来的房间，谁来付钱？",
+    "level": "B2",
+    "from": "Hör mal! · B2 原创对谈",
+    "narration": "./media/wohnung.mp3",
+    "duration": 90.714,
+    "lines": [
+      {
+        "t": 0,
+        "de": "Seit unsere Mitbewohnerin ausgezogen ist, steht bei uns ein Zimmer leer.",
+        "en": "Since our roommate moved out, we’ve had an empty room in our apartment.",
+        "zh": "室友搬走后，我们家空出了一间房。",
+        "gloss": [
+          "since·自从",
+          "our·我们的",
+          "roommate·女室友",
+          "moved out·搬走",
+          "is·是，处于",
+          "stands, sits·放着，处于",
+          "at·在…处",
+          "us, ourselves·我们，我们自己",
+          "a·一",
+          "room·房间",
+          "empty·空的"
+        ]
+      },
+      {
+        "t": 5.193,
+        "de": "Das klingt doch erst mal ganz praktisch. Du arbeitest doch oft von zu Hause aus.",
+        "en": "That sounds handy at first. You often work from home, don’t you?",
+        "zh": "听起来挺方便啊。你不是经常在家办公吗？",
+        "gloss": [
+          "that / the·那个",
+          "sounds·听起来",
+          "after all·确实、语气词",
+          "only·才",
+          "once, just·一次，缓和语气",
+          "quite, very·很，完全",
+          "handy·方便的",
+          "you·你",
+          "work·工作",
+          "after all·确实、语气词",
+          "often·经常",
+          "of / from·的、从",
+          "to, too·到，太，用于不定式",
+          "home·家里",
+          "from·来自"
+        ]
+      },
+      {
+        "t": 11.083,
+        "de": "Eben. Ich würde das Zimmer gern als Büro nutzen, zumindest an den Tagen, an denen ich viele Gespräche habe.",
+        "en": "Exactly. I’d like to use the room as an office, at least on days when I have a lot of calls.",
+        "zh": "就是啊。我想把那间房当办公室用，至少在需要频繁通话的日子里可以用。",
+        "gloss": [
+          "exactly·可不是嘛",
+          "I·我",
+          "would·会",
+          "that / the·那个",
+          "room·房间",
+          "gladly·乐意",
+          "when / as·当…时、作为",
+          "office·办公室",
+          "use·使用",
+          "at least·至少",
+          "at·在…旁、在",
+          "the·那个",
+          "days·天",
+          "at·在…旁、在",
+          "which·那些，关系代词",
+          "I·我",
+          "much/many·很多",
+          "conversations, calls·谈话，通话",
+          "have·有"
+        ]
+      },
+      {
+        "t": 17.156,
+        "de": "Und dein Mitbewohner? Wäre er damit einverstanden?",
+        "en": "And your roommate? Would he be okay with that?",
+        "zh": "那你现在的室友呢？他会同意吗？",
+        "gloss": [
+          "and·和、然后",
+          "your·你的",
+          "roommate·男室友",
+          "would have·本来会",
+          "he·他",
+          "with that·用这个，对此",
+          "in agreement·同意"
+        ]
+      },
+      {
+        "t": 20.857,
+        "de": "Im Prinzip schon, vorausgesetzt, ich übernehme die zusätzliche Miete allein.",
+        "en": "In principle, yes, provided I cover the extra rent on my own.",
+        "zh": "原则上同意，前提是我独自承担多出来的房租。",
+        "gloss": [
+          "in the·在…里",
+          "principle·原则",
+          "yes·可以，表示赞同",
+          "provided that·前提是",
+          "I·我",
+          "take on·承担",
+          "the / they·这、他们",
+          "additional·额外的",
+          "rent·租金",
+          "alone·单独"
+        ]
+      },
+      {
+        "t": 25.904,
+        "de": "Na ja, wenn du den Raum für dich allein beanspruchst, kann ich seinen Standpunkt nachvollziehen.",
+        "en": "Well, if you’re claiming the room all to yourself, I can see his point.",
+        "zh": "要是房间全归你一个人用，我倒能理解他的立场。",
+        "gloss": [
+          "hey·嘿",
+          "yes / indeed·是、对",
+          "if·如果",
+          "you·你",
+          "the·那个",
+          "room·房间",
+          "for·为了、给",
+          "you, yourself·你，你自己",
+          "alone·单独",
+          "claim for yourself·占用",
+          "can·可以",
+          "I·我",
+          "his·他的",
+          "point of view·立场",
+          "understand·理解"
+        ]
+      },
+      {
+        "t": 31.694,
+        "de": "Das hatte ich gar nicht vor. Abends könnte er dort in Ruhe Gitarre spielen.",
+        "en": "That wasn’t my intention at all. He could play guitar there in peace in the evenings.",
+        "zh": "我完全没打算独占。晚上他可以在里面安安静静地弹吉他。",
+        "gloss": [
+          "that / the·那个",
+          "had·曾经有",
+          "I·我",
+          "at all·完全",
+          "not·不",
+          "intended, in vorhaben·表示原先的打算",
+          "in the evening·晚上",
+          "could·可以",
+          "he·他",
+          "there·那里",
+          "in, into·在……里，到……中",
+          "peace and quiet·清静",
+          "guitar·吉他",
+          "play·演奏"
+        ]
+      },
+      {
+        "t": 36.213,
+        "de": "Würde er das denn auch wollen? Vielleicht spielt er lieber in der Küche, wo ihm jemand zuhört.",
+        "en": "Would he actually want that? Maybe he prefers playing in the kitchen where someone listens to him.",
+        "zh": "可他真的想吗？也许他更喜欢在厨房弹，那里有人听。",
+        "gloss": [
+          "would·会",
+          "he·他",
+          "that / the·那个",
+          "then·语气词、那么",
+          "also·也",
+          "want·想",
+          "maybe·也许",
+          "plays·演奏",
+          "he·他",
+          "instead·还是",
+          "in, into·在……里，到……中",
+          "the·这个",
+          "kitchen·厨房",
+          "where·在哪儿",
+          "him·他，给他",
+          "someone·有人",
+          "listens·听"
+        ]
+      },
+      {
+        "t": 41.865,
+        "de": "Guter Einwand. Ich bin einfach davon ausgegangen, dass wir beide mehr Platz brauchen.",
+        "en": "Good point. I just assumed we both needed more space.",
+        "zh": "说得有道理。我想当然地以为我们俩都需要更多空间。",
+        "gloss": [
+          "good·好的",
+          "objection·不同意见",
+          "I·我",
+          "am, have·是，亦用于完成时",
+          "just·就",
+          "of it·其中",
+          "assumed·当作理所当然",
+          "that·引出下文",
+          "we·我们",
+          "both·两个人都",
+          "more·更多",
+          "space·空间",
+          "need·需要"
+        ]
+      },
+      {
+        "t": 47.452,
+        "de": "Dabei spart er gerade für eine längere Reise und möchte möglichst wenig ausgeben.",
+        "en": "In fact, he’s saving up for a long trip and wants to spend as little as possible.",
+        "zh": "其实他正在为长途旅行攒钱，希望尽量少花钱。",
+        "gloss": [
+          "in fact·其实",
+          "is saving·攒钱",
+          "he·他",
+          "just·正在、刚刚",
+          "for·为了、给",
+          "a·一个",
+          "longer·较长的",
+          "trip·旅行",
+          "and·和、然后",
+          "would like·想",
+          "as … as possible·尽可能",
+          "little·少",
+          "spend·花钱"
+        ]
+      },
+      {
+        "t": 53.007,
+        "de": "Käme es für dich infrage, wieder jemanden einziehen zu lassen?",
+        "en": "Would you consider having someone move in again?",
+        "zh": "你会考虑再找个人搬进来吗？",
+        "gloss": [
+          "would be possible·是否有可能",
+          "it·它，形式主语",
+          "for·为了、给",
+          "you, yourself·你，你自己",
+          "for consideration·在考虑范围内",
+          "again·又",
+          "someone·某人",
+          "move in·搬进来",
+          "to, too·到，太，用于不定式",
+          "let, have something done·让，请人做"
+        ]
+      },
+      {
+        "t": 57.372,
+        "de": "Wenn ich ehrlich bin, hätte ich lieber mehr Ruhe. Aber die Miete allein ist mir auf Dauer zu hoch.",
+        "en": "Honestly, I’d prefer more peace and quiet. But paying that rent alone is too expensive in the long run.",
+        "zh": "说实话，我更想清静点。可长期一个人承担那份房租，我也吃不消。",
+        "gloss": [
+          "if·如果",
+          "I·我",
+          "honest·坦白的",
+          "am, have·是，亦用于完成时",
+          "would have·想要",
+          "I·我",
+          "instead·还是",
+          "more·更多",
+          "peace and quiet·清静",
+          "but·可是",
+          "the / they·这、他们",
+          "rent·租金",
+          "alone·单独",
+          "is·是，处于",
+          "to me·向我",
+          "on, onto·在……上，往",
+          "duration·持续时间",
+          "too·太",
+          "high·高"
+        ]
+      },
+      {
+        "t": 62.426,
+        "de": "Hast du mal ausgerechnet, was dich ein fester Arbeitsplatz um die Ecke kosten würde?",
+        "en": "Have you worked out what a dedicated desk around the corner would cost you?",
+        "zh": "你算过在附近租一个固定工位要花多少钱吗？",
+        "gloss": [
+          "have·有",
+          "you·你",
+          "once, just·一次，缓和语气",
+          "calculated·算出来",
+          "what / something·什么、某物",
+          "you, yourself·你，你自己",
+          "a·一",
+          "dedicated·固定的",
+          "workspace·工位",
+          "around, at·围绕，在……时",
+          "the / they·这、他们",
+          "corner·拐角",
+          "cost·花费",
+          "would·会"
+        ]
+      },
+      {
+        "t": 68.103,
+        "de": "Tatsächlich nur die Hälfte. Und ich könnte nach der Arbeit einfach die Tür hinter mir zumachen.",
+        "en": "Actually, only half as much. And at the end of the day I could just shut the door behind me.",
+        "zh": "其实只要一半的钱。而且下班了我就能关门走人。",
+        "gloss": [
+          "actually·实际上",
+          "only·只",
+          "the / they·这、他们",
+          "half·一半",
+          "and·和、然后",
+          "I·我",
+          "could·可以",
+          "to/after·去、之后",
+          "the·这个",
+          "work·工作",
+          "just·就",
+          "the / they·这、他们",
+          "door·门",
+          "behind·在…后面",
+          "to me·向我",
+          "close·关上"
+        ]
+      },
+      {
+        "t": 73.529,
+        "de": "Dann hättest du mehr Ruhe beim Arbeiten, ohne dass dein Mitbewohner draufzahlen müsste.",
+        "en": "Then you’d have more peace while working without your roommate having to pay extra.",
+        "zh": "这样你工作时清静了，室友也不用多掏钱。",
+        "gloss": [
+          "then·然后",
+          "would have·你会有",
+          "you·你",
+          "more·更多",
+          "peace and quiet·清静",
+          "at·在…处",
+          "work·工作",
+          "without·没有，不用",
+          "that·引出下文",
+          "your·你的",
+          "roommate·男室友",
+          "pay extra·额外掏钱",
+          "would have to·得要"
+        ]
+      },
+      {
+        "t": 79.098,
+        "de": "Genau. Morgen schauen wir uns den Arbeitsplatz an. Danach setzen wir uns noch mal zusammen.",
+        "en": "Exactly. We’re going to see the desk tomorrow. Then we’ll sit down and talk again.",
+        "zh": "对。明天我们去看看那个工位，之后再坐下来好好聊聊。",
+        "gloss": [
+          "exactly·正是",
+          "tomorrow / morning·明天、早上",
+          "look·看",
+          "we·我们",
+          "us, ourselves·我们，我们自己",
+          "the·那个",
+          "workspace·工位",
+          "at·在…旁、在",
+          "afterwards·之后",
+          "sit·坐下",
+          "we·我们",
+          "us, ourselves·我们，我们自己",
+          "still, another·还，再",
+          "once, just·一次，缓和语气",
+          "together·一起"
+        ]
+      },
+      {
+        "t": 84.896,
+        "de": "Wie würdest du die Kosten aufteilen, wenn ihr das Zimmer unterschiedlich oft nutzen würdet?",
+        "en": "How would you split the cost if you used the room different amounts?",
+        "zh": "如果你们使用房间的频率不同，你会怎么分摊费用？",
+        "gloss": [
+          "how·怎么样",
+          "would·会",
+          "you·你",
+          "the / they·这、他们",
+          "costs·费用",
+          "divide up·分摊",
+          "if·如果",
+          "you / her·你们、她的",
+          "that / the·那个",
+          "room·房间",
+          "different·不同的",
+          "often·经常",
+          "use·使用",
+          "would·你们会"
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "at": 3,
+        "mark": "Wäre er damit einverstanden",
+        "de": "Wärst du damit einverstanden?",
+        "en": "Would you be okay with that?",
+        "zh": "你能接受这样安排吗？",
+        "note": "比直接问 Willst du das? 更适合讨论需要双方同意的方案。"
+      },
+      {
+        "at": 4,
+        "mark": "Im Prinzip schon, vorausgesetzt",
+        "de": "Im Prinzip schon, vorausgesetzt, …",
+        "en": "In principle yes, provided …",
+        "zh": "原则上可以，前提是……",
+        "note": "先表态再讲条件。后面可以接完整主句。"
+      },
+      {
+        "at": 5,
+        "mark": "kann ich seinen Standpunkt nachvollziehen",
+        "de": "Ich kann deinen Standpunkt nachvollziehen.",
+        "en": "I can see your point.",
+        "zh": "我能理解你的立场。",
+        "note": "即使接下来要反驳，也可以先表达理解。"
+      },
+      {
+        "at": 7,
+        "mark": "Würde er das denn auch wollen",
+        "de": "Würde er das denn auch wollen?",
+        "en": "Would he actually want that?",
+        "zh": "可他本人也愿意吗？",
+        "note": "用 denn 追问对方有没有考虑过当事人的意愿。"
+      },
+      {
+        "at": 8,
+        "mark": "Guter Einwand",
+        "de": "Guter Einwand.",
+        "en": "Good point.",
+        "zh": "这个不同意见提得好。",
+        "note": "对方指出你没考虑到的问题时接这句。"
+      },
+      {
+        "at": 10,
+        "mark": "Käme es für dich infrage",
+        "de": "Käme es für dich infrage, …?",
+        "en": "Would you consider …?",
+        "zh": "你会考虑……吗？",
+        "note": "建议一个备选方案，后面接带 zu 的动词短语。"
+      },
+      {
+        "at": 11,
+        "mark": "auf Dauer",
+        "de": "auf Dauer",
+        "en": "in the long run",
+        "zh": "长此以往",
+        "note": "短时间能接受、时间长了有困难时说 Das ist mir auf Dauer zu teuer."
+      },
+      {
+        "at": 14,
+        "mark": "ohne dass dein Mitbewohner draufzahlen müsste",
+        "de": "ohne dass jemand draufzahlen muss",
+        "en": "without anyone having to pay extra",
+        "zh": "不用让谁额外掏钱",
+        "note": "讨论平摊费用时，draufzahlen 很口语化。"
+      }
+    ]
+  },
+  {
+    "id": "ausflug",
+    "title": "Alles nach Plan?",
+    "zh": "旅行该列清单，还是随兴走？",
+    "level": "B2",
+    "from": "Hör mal! · B2 原创对谈",
+    "narration": "./media/ausflug.mp3",
+    "duration": 86.886,
+    "lines": [
+      {
+        "t": 0,
+        "de": "Ich hab gerade das Foto von unserem letzten Urlaub wiedergefunden. Weißt du noch, wo das war?",
+        "en": "I just came across that photo from our last vacation. Do you remember where it was?",
+        "zh": "我刚翻到咱们上次旅行的照片，还记得这是在哪儿吗？",
+        "gloss": [
+          "I·我",
+          "have·有",
+          "just·正在、刚刚",
+          "that / the·那个",
+          "photo·照片",
+          "of / from·的、从",
+          "our·我们的",
+          "last·上一个，最后的",
+          "holiday·假期",
+          "found again·又找到了",
+          "know·你知道",
+          "you·你",
+          "still, another·还，再",
+          "where·在哪儿",
+          "that / the·那个",
+          "was·是，当时处于"
+        ]
+      },
+      {
+        "t": 6.194,
+        "de": "Natürlich. Das war der kleine Bahnhof, an dem wir fast drei Stunden festsaßen.",
+        "en": "Of course. That was the little station where we were stuck for almost three hours.",
+        "zh": "当然，就是那个把我们困了快仨小时的小车站。",
+        "gloss": [
+          "of course·当然",
+          "that / the·那个",
+          "was·是，当时处于",
+          "the·这个",
+          "small·小的",
+          "station·车站",
+          "at·在…旁、在",
+          "the·这个",
+          "we·我们",
+          "almost·快要",
+          "three·三",
+          "hours·小时",
+          "were stuck·被困住了"
+        ]
+      },
+      {
+        "t": 11.549,
+        "de": "Du warst damals ziemlich sauer auf mich, weil ich unbedingt noch zum See wollte.",
+        "en": "You were pretty annoyed with me because I’d insisted on going to the lake first.",
+        "zh": "你当时气坏了，因为我非要先去一趟湖边。",
+        "gloss": [
+          "you·你",
+          "were·你当时是",
+          "back then·那时",
+          "quite·相当",
+          "annoyed·生气",
+          "on, onto·在……上，往",
+          "me, myself·我，我自己",
+          "because·因为",
+          "I·我",
+          "definitely·一定要",
+          "still, another·还，再",
+          "to the·到、为了",
+          "lake·湖",
+          "wanted·想"
+        ]
+      },
+      {
+        "t": 16.842,
+        "de": "Zu meiner Verteidigung muss ich sagen, dass wir den letzten Bus um zwei Minuten verpasst hatten.",
+        "en": "In my defense, I should mention that we’d missed the last bus by two minutes.",
+        "zh": "我得替自己辩解一下，我们差两分钟就赶上末班公交了。",
+        "gloss": [
+          "to, too·到，太，用于不定式",
+          "my·我的",
+          "defense·辩解",
+          "have to·得、必须",
+          "I·我",
+          "say·说",
+          "that·引出下文",
+          "we·我们",
+          "the·那个",
+          "last·上一个，最后的",
+          "bus·公交车",
+          "by·相差",
+          "two·两",
+          "minutes·分钟",
+          "missed·错过",
+          "had·曾经"
+        ]
+      },
+      {
+        "t": 21.502,
+        "de": "Und trotzdem erzählst du heute noch von dem Abend, als wäre er der Höhepunkt der Reise gewesen.",
+        "en": "Yet you still talk about that evening as if it were the highlight of the trip.",
+        "zh": "可你到今天还总聊起那晚，说得像是整个旅程最精彩的部分。",
+        "gloss": [
+          "and·和、然后",
+          "nevertheless·尽管如此",
+          "tell·讲述",
+          "you·你",
+          "today·今天",
+          "still, another·还，再",
+          "of / from·的、从",
+          "the·这个",
+          "evening·晚上",
+          "as if·仿佛",
+          "would have·本来会",
+          "he·他",
+          "the·这个",
+          "highlight·最精彩的部分",
+          "the·这个",
+          "trip·旅行",
+          "been·曾经是"
+        ]
+      },
+      {
+        "t": 27.257,
+        "de": "War er ja auch! Wo sonst bekommt man auf einem Bahnsteig frisch gebackenen Apfelkuchen angeboten?",
+        "en": "It was! Where else does someone offer you freshly baked apple cake on a train platform?",
+        "zh": "本来就是啊！还有哪儿会有人在站台上请你吃刚烤好的苹果蛋糕？",
+        "gloss": [
+          "it was·确实是",
+          "it, the evening·指那个晚上",
+          "yes / indeed·是、对",
+          "also·也",
+          "where·在哪儿",
+          "else·另外",
+          "gets·得到",
+          "one·人们",
+          "on, onto·在……上，往",
+          "a·一个",
+          "platform·站台",
+          "freshly·刚刚",
+          "baked·烤制的",
+          "apple cake·苹果蛋糕",
+          "offered·主动提供"
+        ]
+      },
+      {
+        "t": 33.518,
+        "de": "Die Frau mit dem Kuchen hat uns sogar das Rezept auf die Rückseite der Fahrkarte geschrieben.",
+        "en": "The woman with the cake even wrote the recipe on the back of our ticket.",
+        "zh": "带蛋糕的那位女士甚至把配方写在了我们的车票背面。",
+        "gloss": [
+          "the / they·这、他们",
+          "woman·女士",
+          "with·跟、用",
+          "the·这个",
+          "cake·蛋糕",
+          "has·有",
+          "for us·给我们",
+          "even·甚至",
+          "that / the·那个",
+          "recipe·食谱",
+          "on, onto·在……上，往",
+          "the / they·这、他们",
+          "back·背面",
+          "the·这个",
+          "ticket·车票",
+          "written·写下"
+        ]
+      },
+      {
+        "t": 39.117,
+        "de": "Trotzdem würde ich ungern jedes Mal darauf angewiesen sein, dass uns ein Zufall den Abend rettet.",
+        "en": "Still, I wouldn’t want to rely on a lucky break to save the evening every time.",
+        "zh": "不过，我可不想每次都靠碰运气来挽救一个晚上。",
+        "gloss": [
+          "nevertheless·尽管如此",
+          "would·会",
+          "I·我",
+          "reluctantly·不太愿意",
+          "each·每",
+          "once, just·一次，缓和语气",
+          "on that·在这件事上",
+          "dependent·依赖的",
+          "be / his·是、他的",
+          "that·引出下文",
+          "us, ourselves·我们，我们自己",
+          "a·一",
+          "chance·偶然",
+          "the·那个",
+          "evening·晚上",
+          "saves·挽救"
+        ]
+      },
+      {
+        "t": 44.64,
+        "de": "Verstehe ich. Mir geht es eher darum, dass wir uns nicht ständig beeilen müssen.",
+        "en": "I get that. I just want us to be able to take our time.",
+        "zh": "我理解。我更在意的是咱俩别老得赶时间。",
+        "gloss": [
+          "understand·理解",
+          "I·我",
+          "to me·向我",
+          "is about·在意的是",
+          "it·它，形式主语",
+          "rather·更倾向于",
+          "about that·关于这件事",
+          "that·引出下文",
+          "we·我们",
+          "us, ourselves·我们，我们自己",
+          "not·不",
+          "constantly·不停地",
+          "hurry·赶时间",
+          "have to·得、必须"
+        ]
+      },
+      {
+        "t": 49.799,
+        "de": "Wenn schon beim Frühstück feststeht, wo wir um vier sein sollen, fühle ich mich wie im Büro.",
+        "en": "If we already know at breakfast where we’re supposed to be at four, I feel like I’m at the office.",
+        "zh": "要是吃早饭时就定好了四点必须在哪儿，我感觉跟上班一样。",
+        "gloss": [
+          "if·如果",
+          "already, indeed·已经，确实",
+          "at·在…处",
+          "breakfast·早餐",
+          "is settled·已经定好",
+          "where·在哪儿",
+          "we·我们",
+          "around, at·围绕，在……时",
+          "four·四",
+          "be / his·是、他的",
+          "should·应该",
+          "feel·感觉",
+          "I·我",
+          "me, myself·我，我自己",
+          "how·怎么样",
+          "in the·在…里",
+          "office·办公室"
+        ]
+      },
+      {
+        "t": 55.754,
+        "de": "Für mich ist es genau umgekehrt. Je weniger ich unterwegs organisieren muss, desto besser kann ich abschalten.",
+        "en": "It’s the exact opposite for me. The less I have to arrange on the road, the easier it is to switch off.",
+        "zh": "我恰好相反。在路上要操心的事越少，我就越能放松。",
+        "gloss": [
+          "for·为了、给",
+          "me, myself·我，我自己",
+          "is·是，处于",
+          "it·它，形式主语",
+          "exactly·正是",
+          "the other way around·相反",
+          "the more, the less·越……",
+          "less·更少",
+          "I·我",
+          "out and about·在外面",
+          "arrange·安排",
+          "have to·得、必须",
+          "the more, the …·就越……",
+          "better·更好",
+          "can·可以",
+          "I·我",
+          "switch off·放松下来"
+        ]
+      },
+      {
+        "t": 62.089,
+        "de": "Wie wär’s mit einem Versuch? Für Samstag buchen wir nur die Rückfahrt.",
+        "en": "How about trying something? For Saturday, we’ll book only the trip back.",
+        "zh": "要不咱们试试？周六就只订回程票。",
+        "gloss": [
+          "how·怎么样",
+          "would it be·会怎么样",
+          "with·跟、用",
+          "a·一个",
+          "attempt·尝试",
+          "for·为了、给",
+          "Saturday·星期六",
+          "book·预订",
+          "we·我们",
+          "only·只",
+          "the / they·这、他们",
+          "return journey·回程"
+        ]
+      },
+      {
+        "t": 66.743,
+        "de": "Und wie wir den Tag verbringen, entscheiden wir vor Ort?",
+        "en": "And we’ll decide how to spend the day once we’re there?",
+        "zh": "那一天怎么玩，咱们到了再定？",
+        "gloss": [
+          "and·和、然后",
+          "how·怎么样",
+          "we·我们",
+          "the·那个",
+          "day·天",
+          "spend time·度过",
+          "decide·决定",
+          "we·我们",
+          "before, in front of·在……之前，在……前面",
+          "place·地方"
+        ]
+      },
+      {
+        "t": 70.023,
+        "de": "Genau. Es sei denn, du hast schon wieder eine Liste mit sieben Museen vorbereitet.",
+        "en": "Exactly. Unless you’ve already drawn up another list of seven museums.",
+        "zh": "对。除非你又列好了一张有七家博物馆的清单。",
+        "gloss": [
+          "exactly·正是",
+          "it·它，形式主语",
+          "be·是，见 es sei denn",
+          "unless, in es sei denn·与 es sei 连用表示除非",
+          "you·你",
+          "have·有",
+          "already, indeed·已经，确实",
+          "again·又",
+          "a·一个",
+          "list·清单",
+          "with·跟、用",
+          "seven·七",
+          "museums·博物馆",
+          "prepared·准备好"
+        ]
+      },
+      {
+        "t": 75.882,
+        "de": "Es sind nur drei. Und eine Bäckerei, die angeblich hervorragenden Apfelkuchen hat.",
+        "en": "There are only three. And a bakery that’s supposed to have amazing apple cake.",
+        "zh": "只有三家。还有一家面包店，据说那里的苹果蛋糕特别好吃。",
+        "gloss": [
+          "it·它，形式主语",
+          "are·是",
+          "only·只",
+          "three·三",
+          "and·和、然后",
+          "a·一个",
+          "bakery·面包店",
+          "the / they·这、他们",
+          "supposedly·据说",
+          "excellent·极好的",
+          "apple cake·苹果蛋糕",
+          "has·有"
+        ]
+      },
+      {
+        "t": 81.401,
+        "de": "Was planst du auf Reisen im Voraus, und was überlässt du lieber dem Zufall?",
+        "en": "What do you plan ahead when you travel, and what do you prefer to leave to chance?",
+        "zh": "旅行时你会提前安排什么，哪些事又更愿意随缘？",
+        "gloss": [
+          "what / something·什么、某物",
+          "plan·安排",
+          "you·你",
+          "on, onto·在……上，往",
+          "trips·旅行",
+          "in the·在…里",
+          "in advance·提前",
+          "and·和、然后",
+          "what / something·什么、某物",
+          "leave to·交给",
+          "you·你",
+          "instead·还是",
+          "the·这个",
+          "chance·偶然"
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "at": 0,
+        "mark": "Weißt du noch, wo",
+        "de": "Weißt du noch, wo …?",
+        "en": "Do you remember where …?",
+        "zh": "还记得……是在哪儿吗？",
+        "note": "翻旧照片时也可以问 Weißt du noch, wie das war?"
+      },
+      {
+        "at": 3,
+        "mark": "Zu meiner Verteidigung muss ich sagen",
+        "de": "Zu meiner Verteidigung muss ich sagen, …",
+        "en": "In my defense, I have to say …",
+        "zh": "我得替自己说一句……",
+        "note": "这里语气带一点玩笑，给自己的反应找个理由。"
+      },
+      {
+        "at": 5,
+        "mark": "Wo sonst",
+        "de": "Wo sonst …?",
+        "en": "Where else …?",
+        "zh": "还有哪儿能……？",
+        "note": "反问来突出一次经历有多特别。"
+      },
+      {
+        "at": 7,
+        "mark": "darauf angewiesen sein",
+        "de": "auf etwas angewiesen sein",
+        "en": "to depend on something",
+        "zh": "依赖某种条件",
+        "note": "接从句时说 darauf angewiesen sein, dass …"
+      },
+      {
+        "at": 8,
+        "mark": "Mir geht es eher darum, dass",
+        "de": "Mir geht es eher darum, dass …",
+        "en": "What matters more to me is …",
+        "zh": "我更在意的是……",
+        "note": "先表示理解，再澄清自己的真正诉求。"
+      },
+      {
+        "at": 10,
+        "mark": "Für mich ist es genau umgekehrt",
+        "de": "Für mich ist es genau umgekehrt.",
+        "en": "It’s the exact opposite for me.",
+        "zh": "我正好相反。",
+        "note": "谈工作习惯、口味或出行偏好时都能用。"
+      },
+      {
+        "at": 12,
+        "mark": "vor Ort",
+        "de": "vor Ort entscheiden",
+        "en": "to decide on the spot",
+        "zh": "到了现场再定",
+        "note": "约好大方向后，细节可以说 Das entscheiden wir vor Ort."
+      },
+      {
+        "at": 13,
+        "mark": "Es sei denn",
+        "de": "Es sei denn, …",
+        "en": "Unless …",
+        "zh": "除非……",
+        "note": "后面直接接主句语序。Ich komme mit, es sei denn, es regnet."
+      }
+    ]
+  }
+]
